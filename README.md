@@ -25,11 +25,15 @@ Machine-Learning-Journey/
 │   ├── 1-heart.csv                  # Heart disease clinical dataset
 │   ├── Code.ipynb                   # Logistic Regression & feature standardization
 │   ├── GaussianNaiveBayes.ipynb     # Probabilistic classification using Gaussian NB
-│   └── KNN.ipynb                    # K-Nearest Neighbors classification & K-tuning
+│   └── KNN.ipynb                    # KNN classification, GridSearchCV & ML Pipelines
 │
-└── EmployeePrediction/
-    ├── employee_turnover.csv        # Employee workplace & turnover dataset
-    └── Code.ipynb                   # Logistic Regression with L1 (Lasso) & L2 (Ridge) Regularization
+├── EmployeePrediction/
+│   ├── employee_turnover.csv        # Employee workplace & turnover dataset
+│   └── Code.ipynb                   # Logistic Regression with L1 (Lasso) & L2 (Ridge) Regularization
+│
+└── SpeciesPredictionIrisFlower/
+    ├── Iris.csv                     # Iris flower dataset (3 species)
+    └── code.ipynb                   # Multi-class classification (Logistic Regression, KNN, Naive Bayes)
 ```
 
 ---
@@ -78,13 +82,12 @@ Machine-Learning-Journey/
 - Probabilistic classification assuming feature independence and normal distributions (`GaussianNB`).
 - **Performance:** Accuracy: **86.89%** | Precision: **90.00%** | Recall: **84.38%**
 
-#### C. K-Nearest Neighbors (KNN) ([`KNN.ipynb`](./LogisticRegression/KNN.ipynb))
-- Essential feature scaling using `StandardScaler` to ensure unbiased distance measurements.
-- Hyperparameter tuning across neighbor counts ($k$):
-  - **$k = 5$:** Accuracy: **90.16%** | Precision: 93.33% | Recall: 87.50%
-  - **$k = 7$:** Accuracy: **91.80%** | Precision: 93.55% | Recall: 90.62% (⭐ **Best Model**)
-  - **$k = 9$:** Accuracy: **90.16%** | Precision: 93.33% | Recall: 87.50%
-  - **$k = 13$:** Accuracy: **88.52%** | Precision: 87.88% | Recall: 90.62%
+#### C. K-Nearest Neighbors (KNN), GridSearchCV & ML Pipelines ([`KNN.ipynb`](./LogisticRegression/KNN.ipynb))
+- Feature standardization using `StandardScaler` to ensure unbiased distance measurements.
+- Manual tuning across neighbor counts ($k \in [5, 7, 9, 13]$):
+  - **$k = 7$:** Accuracy: **91.80%** | Precision: **93.55%** | Recall: **90.62%**
+- **Automated Hyperparameter Optimization (`GridSearchCV`):** 5-fold cross-validation searching over 14 candidate values of $k$ ([3 to 31]) optimizing for recall.
+- **Scikit-Learn Pipeline (`Pipeline`):** Bundled `StandardScaler` and `KNeighborsClassifier` into a unified pipeline within `GridSearchCV` (`knn__n_neighbors = 27`), ensuring strict isolation and zero leakage across cross-validation folds.
 
 ### 4. Employee Turnover Prediction (Regularized Logistic Regression)
 - **Folder:** [`EmployeePrediction/`](./EmployeePrediction/)
@@ -103,6 +106,21 @@ Machine-Learning-Journey/
     - **L1 Lasso Accuracy:** **~87.04%** (F1: **0.86** on turnover class — top performer)
     - **L2 Ridge Accuracy:** ~85.93% (F1: 0.84 on turnover class)
   - Detailed classification reports comparing precision, recall, and F1 across all models.
+
+### 5. Iris Flower Species Prediction (Multi-Class Classification & Pipelines)
+- **Folder:** [`SpeciesPredictionIrisFlower/`](./SpeciesPredictionIrisFlower/)
+- **Notebook:** [`code.ipynb`](./SpeciesPredictionIrisFlower/code.ipynb)
+- **Dataset:** `Iris.csv` (150 records, 4 features: `SepalLengthCm`, `SepalWidthCm`, `PetalLengthCm`, `PetalWidthCm`, target: `Species`)
+- **Objective:** Classify flower species into 3 categories (*Setosa*, *Versicolor*, *Virginica*) and benchmark multiple algorithms using end-to-end ML pipelines.
+- **Key Steps & Techniques:**
+  - Encoded target categories into numerical labels using `LabelEncoder`.
+  - EDA with Seaborn scatter plots examining petal length vs. width across species.
+  - Train-Test split (80% train, 20% test) with **Stratified Sampling** (`stratify=y`, `random_state=42`) ensuring identical class proportions across train and test sets.
+  - Leveraged `Pipeline` and `GridSearchCV` (5-fold CV) across 3 models:
+    1. **Logistic Regression (Pipeline with StandardScaler):** Accuracy: **93.33%** | Macro F1: **0.93**
+    2. **KNN (Pipeline + GridSearchCV over $k \in [3, 5, 7, 9]$):** Accuracy: **93.33%** | Macro F1: **0.93**
+    3. **Gaussian Naive Bayes (`GaussianNB`):** **Accuracy: 96.67%** | Macro F1: **0.97** (⭐ **Top Performer** — 29/30 correct predictions)
+  - Full evaluation with multi-class Confusion Matrices and Classification Reports.
 
 ---
 
@@ -147,6 +165,9 @@ Make sure you have Python 3.8+ installed.
 - [x] Regularization Techniques: L1 Lasso & L2 Ridge (Employee Turnover Prediction)
 - [x] Naive Bayes Classification (GaussianNB)
 - [x] K-Nearest Neighbors (KNN) & Hyperparameter Tuning ($k$)
+- [x] Cross-Validation & Grid Search Optimization (`GridSearchCV`)
+- [x] Scikit-Learn Pipelines (`Pipeline` with Scaler & Estimator)
+- [x] Multi-Class Classification & Stratified Sampling (Iris Flower Prediction)
 - [ ] Decision Trees & Random Forests
 - [ ] Support Vector Machines (SVM)
 - [ ] K-Means Clustering
