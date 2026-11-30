@@ -31,9 +31,12 @@ Machine-Learning-Journey/
 │   ├── employee_turnover.csv        # Employee workplace & turnover dataset
 │   └── Code.ipynb                   # Logistic Regression with L1 (Lasso) & L2 (Ridge) Regularization
 │
-└── SpeciesPredictionIrisFlower/
-    ├── Iris.csv                     # Iris flower dataset (3 species)
-    └── code.ipynb                   # Multi-class classification (Logistic Regression, KNN, Naive Bayes)
+├── SpeciesPredictionIrisFlower/
+│   ├── Iris.csv                     # Iris flower dataset (3 species)
+│   └── code.ipynb                   # Multi-class classification (Logistic Regression, KNN, Naive Bayes)
+│
+└── DecisionTree/
+    └── DecisionTree_Classifier.ipynb # Decision Tree Classification, Pre-Pruning & Post-Pruning (CCP)
 ```
 
 ---
@@ -122,6 +125,25 @@ Machine-Learning-Journey/
     3. **Gaussian Naive Bayes (`GaussianNB`):** **Accuracy: 96.67%** | Macro F1: **0.97** (⭐ **Top Performer** — 29/30 correct predictions)
   - Full evaluation with multi-class Confusion Matrices and Classification Reports.
 
+### 6. Titanic Survival Prediction (Decision Tree Classification & Pruning)
+- **Folder:** [`DecisionTree/`](./DecisionTree/)
+- **Notebook:** [`DecisionTree_Classifier.ipynb`](./DecisionTree/DecisionTree_Classifier.ipynb)
+- **Dataset:** Titanic passenger dataset via Seaborn (891 records; features: `pclass`, `sex`, `age`, `embarked`, `fare`, target: `survived`)
+- **Objective:** Predict passenger survival (binary classification: 0 = Died, 1 = Survived) using Decision Trees while mastering tree pruning to resolve overfitting.
+- **Key Steps & Techniques:**
+  - Missing value imputation using `SimpleImputer` (median for `age`, most frequent for `embarked`).
+  - Categorical feature encoding using `LabelEncoder` (`sex`, `embarked`).
+  - Train-Test split (67% train, 33% test, `random_state=42`).
+  - **Baseline Decision Tree:** Default unconstrained model achieving **74.58%** accuracy (exhibiting significant overfitting). Visualized full complex tree with `plot_tree()`.
+  - **Pre-Pruning Experiments:**
+    - Tuned `max_depth` across $[2, 3, \dots, 10]$, boosting test accuracy to **81.69%** (depth=3) and **82.37%** (depth=8).
+    - Tuned `min_samples_split` across $[5, 10, \dots, 30]$ with `max_depth=4` (~81.02% accuracy).
+  - **Post-Pruning (Cost Complexity Pruning / CCP):**
+    - Extracted effective pruning path alphas via `cost_complexity_pruning_path()`.
+    - Trained a spectrum of pruned trees across all candidate `ccp_alphas` to identify the optimal complexity parameter (`best_alpha \approx 0.00179`, test accuracy: **82.37%**).
+    - Built a robust, highly interpretable final model combining optimal `ccp_alpha` and `max_depth=4` (test accuracy: **81.02%**).
+    - Visualized the final clean, pruned decision tree structure using `plot_tree()`.
+
 ---
 
 ## 🛠️ Getting Started
@@ -168,7 +190,8 @@ Make sure you have Python 3.8+ installed.
 - [x] Cross-Validation & Grid Search Optimization (`GridSearchCV`)
 - [x] Scikit-Learn Pipelines (`Pipeline` with Scaler & Estimator)
 - [x] Multi-Class Classification & Stratified Sampling (Iris Flower Prediction)
-- [ ] Decision Trees & Random Forests
+- [x] Decision Trees & Tree Pruning (Pre-Pruning & Cost Complexity Post-Pruning)
+- [ ] Random Forests & Ensemble Learning
 - [ ] Support Vector Machines (SVM)
 - [ ] K-Means Clustering
 - [ ] Neural Networks & Deep Learning Basics
