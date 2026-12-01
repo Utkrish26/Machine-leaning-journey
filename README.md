@@ -36,7 +36,10 @@ Machine-Learning-Journey/
 │   └── code.ipynb                   # Multi-class classification (Logistic Regression, KNN, Naive Bayes)
 │
 └── DecisionTree/
-    └── DecisionTree_Classifier.ipynb # Decision Tree Classification, Pre-Pruning & Post-Pruning (CCP)
+    ├── shop_smart_ecommerce.csv     # E-commerce shopper session dataset (12,330 records)
+    ├── DecisionTree_Classifier.ipynb # Titanic Classification, Pre-Pruning & Post-Pruning (CCP)
+    ├── DecisionTree_Regressor.ipynb  # Diabetes Regression, Overfitting Analysis & Pruning
+    └── ShopSmart_E-Commerce.ipynb    # E-Commerce Purchase Prediction, EDA & Imbalanced F1 Tuning
 ```
 
 ---
@@ -144,6 +147,33 @@ Machine-Learning-Journey/
     - Built a robust, highly interpretable final model combining optimal `ccp_alpha` and `max_depth=4` (test accuracy: **81.02%**).
     - Visualized the final clean, pruned decision tree structure using `plot_tree()`.
 
+### 7. Diabetes Progression Prediction (Decision Tree Regression & Overfitting Control)
+- **Folder:** [`DecisionTree/`](./DecisionTree/)
+- **Notebook:** [`DecisionTree_Regressor.ipynb`](./DecisionTree/DecisionTree_Regressor.ipynb)
+- **Dataset:** Scikit-Learn Diabetes dataset (`load_diabetes`, 10 numerical features, continuous disease progression target)
+- **Objective:** Predict continuous disease progression scores using `DecisionTreeRegressor` and address severe overfitting via pre-pruning.
+- **Key Steps & Results:**
+  - Train-Test split (70% train, 30% test, `random_state=42`).
+  - **Unpruned Baseline (`DecisionTreeRegressor()`):**
+    - Memorized training data (`MSE train: 0.0`, `R² train: 1.0`) and failed to generalize (`MSE test: 5970.66`, `R² test: -0.106`).
+  - **Pre-Pruned Model (`max_depth=7`, `min_samples_leaf=20`):**
+    - Dramatically reduced overfitting and improved test generalization (`MSE test: 3177.66`, `R² test: 0.411`).
+  - Visualized both unpruned and pruned regression trees using `plot_tree()`.
+
+### 8. ShopSmart E-Commerce Purchase Prediction (Imbalanced Classification & EDA)
+- **Folder:** [`DecisionTree/`](./DecisionTree/)
+- **Notebook:** [`ShopSmart_E-Commerce.ipynb`](./DecisionTree/ShopSmart_E-Commerce.ipynb)
+- **Dataset:** `shop_smart_ecommerce.csv` (12,330 online shopping sessions, 18 features including page durations, bounce/exit rates, page values, traffic type, visitor type, and `Revenue` target)
+- **Objective:** Predict whether an online shopping session ends in a purchase (`Revenue`: True/False) on a heavily imbalanced dataset (~84.53% False vs. ~15.47% True).
+- **Key Steps & Techniques:**
+  - Comprehensive EDA: null/duplicate checks, numerical histograms, categorical countplots, class imbalance analysis, and numerical correlation heatmap.
+  - Stratified Train-Test split (80% train, 20% test, `stratify=y`, `random_state=42`) on 10 numerical behavioral features.
+  - Evaluated using **F1-Score** (suited for imbalanced classes) instead of raw accuracy.
+  - **Baseline Decision Tree:** Achieved `F1 = 0.512`.
+  - **Pre-Pruning Hyperparameter Tuning (`max_depth` from 2 to 10):**
+    - Optimal depth found at **`max_depth = 3`**, boosting **`F1 Score` to `0.626`**.
+  - Plotted the final best-performing tree (`max_depth=3`) with `plot_tree()`.
+
 ---
 
 ## 🛠️ Getting Started
@@ -191,6 +221,8 @@ Make sure you have Python 3.8+ installed.
 - [x] Scikit-Learn Pipelines (`Pipeline` with Scaler & Estimator)
 - [x] Multi-Class Classification & Stratified Sampling (Iris Flower Prediction)
 - [x] Decision Trees & Tree Pruning (Pre-Pruning & Cost Complexity Post-Pruning)
+- [x] Decision Tree Regression & Overfitting Control (`max_depth`, `min_samples_leaf`)
+- [x] Imbalanced Classification & F1-Score Optimization (ShopSmart E-Commerce)
 - [ ] Random Forests & Ensemble Learning
 - [ ] Support Vector Machines (SVM)
 - [ ] K-Means Clustering
