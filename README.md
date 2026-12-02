@@ -35,11 +35,14 @@ Machine-Learning-Journey/
 │   ├── Iris.csv                     # Iris flower dataset (3 species)
 │   └── code.ipynb                   # Multi-class classification (Logistic Regression, KNN, Naive Bayes)
 │
-└── DecisionTree/
-    ├── shop_smart_ecommerce.csv     # E-commerce shopper session dataset (12,330 records)
-    ├── DecisionTree_Classifier.ipynb # Titanic Classification, Pre-Pruning & Post-Pruning (CCP)
-    ├── DecisionTree_Regressor.ipynb  # Diabetes Regression, Overfitting Analysis & Pruning
-    └── ShopSmart_E-Commerce.ipynb    # E-Commerce Purchase Prediction, EDA & Imbalanced F1 Tuning
+├── DecisionTree/
+│   ├── shop_smart_ecommerce.csv     # E-commerce shopper session dataset (12,330 records)
+│   ├── DecisionTree_Classifier.ipynb # Titanic Classification, Pre-Pruning & Post-Pruning (CCP)
+│   ├── DecisionTree_Regressor.ipynb  # Diabetes Regression, Overfitting Analysis & Pruning
+│   └── ShopSmart_E-Commerce.ipynb    # E-Commerce Purchase Prediction, EDA & Imbalanced F1 Tuning
+│
+└── SVM/
+    └── svc_implementation.ipynb      # Support Vector Classifier (Kernels & C-parameter tuning)
 ```
 
 ---
@@ -174,6 +177,22 @@ Machine-Learning-Journey/
     - Optimal depth found at **`max_depth = 3`**, boosting **`F1 Score` to `0.626`**.
   - Plotted the final best-performing tree (`max_depth=3`) with `plot_tree()`.
 
+### 9. Iris Species Classification (Support Vector Machines & Kernel Tuning)
+- **Folder:** [`SVM/`](./SVM/)
+- **Notebook:** [`svc_implementation.ipynb`](./SVM/svc_implementation.ipynb)
+- **Dataset:** Scikit-Learn Iris dataset (`datasets.load_iris`, 150 records, 4 sepal/petal features, 3 target classes)
+- **Objective:** Classify Iris species using Support Vector Classification (`SVC`) while comparing kernel functions and tuning the regularization parameter $C$.
+- **Key Steps & Results:**
+  - Stratified Train-Test split (67% train, 33% test, `stratify=y`, `random_state=42`).
+  - Feature scaling with `StandardScaler` (`fit_transform` on `X_train`, `transform` on `X_test`) — critical for margin-based SVM optimization.
+  - **Kernel Comparison:**
+    - **Linear (`kernel="linear"`):** **Accuracy: 96.00%** | Macro F1: **0.96** (⭐ **Top Performer**)
+    - **RBF (Default):** Accuracy: **94.00%** | Macro F1: **0.94**
+    - **Sigmoid (`kernel="sigmoid"`):** Accuracy: **94.00%** | Macro F1: **0.94**
+    - **Polynomial (`kernel="poly"`):** Accuracy: **90.00%** | Macro F1: **0.90**
+  - **Regularization Tuning (`C` across `[0.5, 1, 2, 3, 4, 5]` with RBF kernel):**
+    - `C = 1, 4, 5` achieved **94.00%** accuracy, while `C = 0.5, 2, 3` achieved **92.00%**.
+
 ---
 
 ## 🛠️ Getting Started
@@ -224,6 +243,6 @@ Make sure you have Python 3.8+ installed.
 - [x] Decision Tree Regression & Overfitting Control (`max_depth`, `min_samples_leaf`)
 - [x] Imbalanced Classification & F1-Score Optimization (ShopSmart E-Commerce)
 - [ ] Random Forests & Ensemble Learning
-- [ ] Support Vector Machines (SVM)
+- [x] Support Vector Machines (SVM) — Kernels & Regularization Tuning (`C`)
 - [ ] K-Means Clustering
 - [ ] Neural Networks & Deep Learning Basics
