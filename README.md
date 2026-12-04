@@ -41,8 +41,15 @@ Machine-Learning-Journey/
 │   ├── DecisionTree_Regressor.ipynb  # Diabetes Regression, Overfitting Analysis & Pruning
 │   └── ShopSmart_E-Commerce.ipynb    # E-Commerce Purchase Prediction, EDA & Imbalanced F1 Tuning
 │
-└── SVM/
-    └── svc_implementation.ipynb      # Support Vector Classifier (Kernels & C-parameter tuning)
+├── SVM/
+│   ├── svc_implementation.ipynb      # Support Vector Classifier (Kernels & C-parameter tuning)
+│   └── SVR_implementation.ipynb      # Support Vector Regression (SVR, LinearSVR & GridSearchCV)
+│
+└── RandomForest/
+    ├── RF_Classifier.ipynb           # Random Forest (OOB Score) & Bagging Classifier on Titanic
+    ├── SVC_Bagging.ipynb             # BaggingClassifier with Pipeline(StandardScaler + SVC)
+    ├── SVR_Bagging.ipynb             # BaggingRegressor with Pipeline(StandardScaler + SVR)
+    └── GB_Regressor.ipynb            # GradientBoostingRegressor & GradientBoostingClassifier
 ```
 
 ---
@@ -177,9 +184,10 @@ Machine-Learning-Journey/
     - Optimal depth found at **`max_depth = 3`**, boosting **`F1 Score` to `0.626`**.
   - Plotted the final best-performing tree (`max_depth=3`) with `plot_tree()`.
 
-### 9. Iris Species Classification (Support Vector Machines & Kernel Tuning)
+### 9. Support Vector Machines (Classification & Regression)
 - **Folder:** [`SVM/`](./SVM/)
-- **Notebook:** [`svc_implementation.ipynb`](./SVM/svc_implementation.ipynb)
+
+#### A. Iris Species Classification ([`svc_implementation.ipynb`](./SVM/svc_implementation.ipynb))
 - **Dataset:** Scikit-Learn Iris dataset (`datasets.load_iris`, 150 records, 4 sepal/petal features, 3 target classes)
 - **Objective:** Classify Iris species using Support Vector Classification (`SVC`) while comparing kernel functions and tuning the regularization parameter $C$.
 - **Key Steps & Results:**
@@ -192,6 +200,38 @@ Machine-Learning-Journey/
     - **Polynomial (`kernel="poly"`):** Accuracy: **90.00%** | Macro F1: **0.90**
   - **Regularization Tuning (`C` across `[0.5, 1, 2, 3, 4, 5]` with RBF kernel):**
     - `C = 1, 4, 5` achieved **94.00%** accuracy, while `C = 0.5, 2, 3` achieved **92.00%**.
+
+#### B. Diabetes Progression Regression ([`SVR_implementation.ipynb`](./SVM/SVR_implementation.ipynb))
+- **Dataset:** Scikit-Learn Diabetes dataset (`datasets.load_diabetes`, 442 records, 10 numerical features)
+- **Objective:** Predict continuous disease progression scores using `SVR` and `LinearSVR` with target scaling.
+- **Key Steps & Results:**
+  - Train-Test split (70% train, 30% test, `random_state=42`) and target standardization (`StandardScaler` on `y`).
+  - **Kernel Comparison:**
+    - **RBF (Default):** Train $R^2$: **0.6596** | Test $R^2$: **0.4884** (⭐ **Top Performer**)
+    - **Linear (`kernel="linear"`):** Train $R^2$: **0.4519** | Test $R^2$: **0.4434**
+    - **Polynomial (`kernel="poly"`):** Train $R^2$: **0.5791** | Test $R^2$: **0.2420**
+  - **Hyperparameter Tuning (`GridSearchCV`, 5-fold CV over `C`, `kernel`, `epsilon`):**
+    - Best parameters: `C=10`, `epsilon=0.1`, `kernel='linear'` → Test $R^2$: **0.4744**.
+  - **`LinearSVR` (`C=10`, `epsilon=0.1`, `max_iter=5000`):** Test $R^2$: **0.4746**.
+
+### 10. Ensemble Learning: Random Forest, Bagging & Gradient Boosting
+- **Folder:** [`RandomForest/`](./RandomForest/)
+
+#### A. Random Forest & Bagging Classifier ([`RF_Classifier.ipynb`](./RandomForest/RF_Classifier.ipynb))
+- **Dataset:** Titanic dataset via Seaborn (`pclass`, `sex`, `fare`, `embarked`, `age`; target: `survived`), preprocessed with `SimpleImputer` and `LabelEncoder` (70/30 split).
+- **Models Compared:**
+  - **Decision Tree (`max_depth=4`):** Train Accuracy: `84.75%` | Test Accuracy: `82.46%`.
+  - **Random Forest (`n_estimators=501`, `oob_score=True`, `max_depth=4`):** Out-of-Bag (OOB) Score: `82.18%` | Test Accuracy: `81.72%`.
+  - **Bagging Classifier (`n_estimators=201`):** `77.24%` test accuracy with `DecisionTreeClassifier` base; `79.85%` with `LogisticRegression` base.
+
+#### B. Bagging with Support Vector Machines ([`SVC_Bagging.ipynb`](./RandomForest/SVC_Bagging.ipynb) & [`SVR_Bagging.ipynb`](./RandomForest/SVR_Bagging.ipynb))
+- **SVC Bagging (Iris Dataset):** Wrapped `Pipeline(StandardScaler + SVC)` inside `BaggingClassifier(n_estimators=10)` → **92.00%** test accuracy vs. **94.00%** single `SVC`.
+- **SVR Bagging (Diabetes Dataset):** Wrapped `Pipeline(StandardScaler + SVR)` inside `BaggingRegressor(n_estimators=51)` → **0.1655** test $R^2$ vs. **0.4884** single `SVR`.
+- **Key Insight:** Unlike high-variance Decision Trees, low-variance models like SVM/SVR generally do not benefit from bagging and may lose performance when trained on bootstrap subsamples.
+
+#### C. Gradient Boosting Regression & Classification ([`GB_Regressor.ipynb`](./RandomForest/GB_Regressor.ipynb))
+- **Gradient Boosting Regressor:** Trained on synthetic regression data (`make_regression`, 2,000 samples, 10 features) with `n_estimators=500`, `learning_rate=0.05`, `max_depth=3`, `subsample=0.8` → **$R^2 = 0.9616$**.
+- **Gradient Boosting Classifier:** Trained on synthetic classification data (`make_classification`, 1,000 samples, 20 features) with `learning_rate=0.5`, `n_estimators=250`, `max_depth=3` → **93.00%** accuracy.
 
 ---
 
@@ -242,7 +282,7 @@ Make sure you have Python 3.8+ installed.
 - [x] Decision Trees & Tree Pruning (Pre-Pruning & Cost Complexity Post-Pruning)
 - [x] Decision Tree Regression & Overfitting Control (`max_depth`, `min_samples_leaf`)
 - [x] Imbalanced Classification & F1-Score Optimization (ShopSmart E-Commerce)
-- [ ] Random Forests & Ensemble Learning
-- [x] Support Vector Machines (SVM) — Kernels & Regularization Tuning (`C`)
+- [x] Random Forests & Ensemble Learning (Bagging, OOB Score, & Gradient Boosting)
+- [x] Support Vector Machines (SVC & SVR) — Kernels, `LinearSVR`, & `GridSearchCV` Tuning
 - [ ] K-Means Clustering
 - [ ] Neural Networks & Deep Learning Basics
