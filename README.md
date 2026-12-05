@@ -46,10 +46,12 @@ Machine-Learning-Journey/
 │   └── SVR_implementation.ipynb      # Support Vector Regression (SVR, LinearSVR & GridSearchCV)
 │
 └── RandomForest/
-    ├── RF_Classifier.ipynb           # Random Forest (OOB Score) & Bagging Classifier on Titanic
-    ├── SVC_Bagging.ipynb             # BaggingClassifier with Pipeline(StandardScaler + SVC)
-    ├── SVR_Bagging.ipynb             # BaggingRegressor with Pipeline(StandardScaler + SVR)
-    └── GB_Regressor.ipynb            # GradientBoostingRegressor & GradientBoostingClassifier
+    ├── RF_Classifier.ipynb                  # Random Forest (OOB Score) & Bagging Classifier on Titanic
+    ├── SVC_Bagging.ipynb                    # BaggingClassifier with Pipeline(StandardScaler + SVC)
+    ├── SVR_Bagging.ipynb                    # BaggingRegressor with Pipeline(StandardScaler + SVR)
+    ├── GB_Regg_Classifi_.ipynb              # GradientBoostingRegressor & GradientBoostingClassifier
+    ├── AdaBoost_Classifi.ipynb              # AdaBoostClassifier on synthetic classification data
+    └── Heterogeneous_EnsembleLearning.ipynb # Voting & Stacking (Classifiers and Regressors)
 ```
 
 ---
@@ -214,7 +216,7 @@ Machine-Learning-Journey/
     - Best parameters: `C=10`, `epsilon=0.1`, `kernel='linear'` → Test $R^2$: **0.4744**.
   - **`LinearSVR` (`C=10`, `epsilon=0.1`, `max_iter=5000`):** Test $R^2$: **0.4746**.
 
-### 10. Ensemble Learning: Random Forest, Bagging & Gradient Boosting
+### 10. Ensemble Learning: Random Forest, Bagging, Boosting & Stacking
 - **Folder:** [`RandomForest/`](./RandomForest/)
 
 #### A. Random Forest & Bagging Classifier ([`RF_Classifier.ipynb`](./RandomForest/RF_Classifier.ipynb))
@@ -229,9 +231,20 @@ Machine-Learning-Journey/
 - **SVR Bagging (Diabetes Dataset):** Wrapped `Pipeline(StandardScaler + SVR)` inside `BaggingRegressor(n_estimators=51)` → **0.1655** test $R^2$ vs. **0.4884** single `SVR`.
 - **Key Insight:** Unlike high-variance Decision Trees, low-variance models like SVM/SVR generally do not benefit from bagging and may lose performance when trained on bootstrap subsamples.
 
-#### C. Gradient Boosting Regression & Classification ([`GB_Regressor.ipynb`](./RandomForest/GB_Regressor.ipynb))
+#### C. Gradient Boosting Regression & Classification ([`GB_Regg_Classifi_.ipynb`](./RandomForest/GB_Regg_Classifi_.ipynb))
 - **Gradient Boosting Regressor:** Trained on synthetic regression data (`make_regression`, 2,000 samples, 10 features) with `n_estimators=500`, `learning_rate=0.05`, `max_depth=3`, `subsample=0.8` → **$R^2 = 0.9616$**.
 - **Gradient Boosting Classifier:** Trained on synthetic classification data (`make_classification`, 1,000 samples, 20 features) with `learning_rate=0.5`, `n_estimators=250`, `max_depth=3` → **93.00%** accuracy.
+
+#### D. AdaBoost Classification ([`AdaBoost_Classifi.ipynb`](./RandomForest/AdaBoost_Classifi.ipynb))
+- **Dataset:** Synthetic classification dataset (`make_classification`, 1,000 samples, 20 features, 70/30 split, `random_state=42`).
+- **Model:** `AdaBoostClassifier(n_estimators=50, learning_rate=1.0, random_state=42)`.
+- **Performance:** Train Accuracy: **91.57%** | Test Accuracy: **85.67%** | Macro F1: **0.86**.
+
+#### E. Heterogeneous Ensembles: Voting & Stacking ([`Heterogeneous_EnsembleLearning.ipynb`](./RandomForest/Heterogeneous_EnsembleLearning.ipynb))
+- Combined diverse model families (`LogisticRegression`/`LinearRegression`, `SVC`/`SVR`, and `DecisionTreeClassifier`/`DecisionTreeRegressor` with `max_depth=3`) on synthetic datasets (1,000 samples, 67/33 split):
+  - **Voting Classifier (`VotingClassifier`):** Train Accuracy: **93.43%** | Test Accuracy: **90.91%** | Macro F1: **0.91**.
+  - **Stacking Classifier (`StackingClassifier`):** Train Accuracy: **97.46%** | Test Accuracy: **95.15%** | Macro F1: **0.95** (⭐ **Outperformed Voting**).
+  - **Voting & Stacking Regressors (`VotingRegressor` & `StackingRegressor`):** Ensembled `LinearRegression`, `SVR`, and `DecisionTreeRegressor` for continuous target prediction.
 
 ---
 
@@ -282,7 +295,9 @@ Make sure you have Python 3.8+ installed.
 - [x] Decision Trees & Tree Pruning (Pre-Pruning & Cost Complexity Post-Pruning)
 - [x] Decision Tree Regression & Overfitting Control (`max_depth`, `min_samples_leaf`)
 - [x] Imbalanced Classification & F1-Score Optimization (ShopSmart E-Commerce)
-- [x] Random Forests & Ensemble Learning (Bagging, OOB Score, & Gradient Boosting)
+- [x] Random Forests & Ensemble Learning (Bagging, OOB Score)
+- [x] Boosting Algorithms (AdaBoost & Gradient Boosting)
+- [x] Heterogeneous Ensembles (Voting & Stacking Classifiers/Regressors)
 - [x] Support Vector Machines (SVC & SVR) — Kernels, `LinearSVR`, & `GridSearchCV` Tuning
 - [ ] K-Means Clustering
 - [ ] Neural Networks & Deep Learning Basics
