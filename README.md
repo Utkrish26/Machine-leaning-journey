@@ -45,13 +45,17 @@ Machine-Learning-Journey/
 │   ├── svc_implementation.ipynb      # Support Vector Classifier (Kernels & C-parameter tuning)
 │   └── SVR_implementation.ipynb      # Support Vector Regression (SVR, LinearSVR & GridSearchCV)
 │
-└── RandomForest/
-    ├── RF_Classifier.ipynb                  # Random Forest (OOB Score) & Bagging Classifier on Titanic
-    ├── SVC_Bagging.ipynb                    # BaggingClassifier with Pipeline(StandardScaler + SVC)
-    ├── SVR_Bagging.ipynb                    # BaggingRegressor with Pipeline(StandardScaler + SVR)
-    ├── GB_Regg_Classifi_.ipynb              # GradientBoostingRegressor & GradientBoostingClassifier
-    ├── AdaBoost_Classifi.ipynb              # AdaBoostClassifier on synthetic classification data
-    └── Heterogeneous_EnsembleLearning.ipynb # Voting & Stacking (Classifiers and Regressors)
+├── RandomForest/
+│   ├── RF_Classifier.ipynb                  # Random Forest (OOB Score) & Bagging Classifier on Titanic
+│   ├── SVC_Bagging.ipynb                    # BaggingClassifier with Pipeline(StandardScaler + SVC)
+│   ├── SVR_Bagging.ipynb                    # BaggingRegressor with Pipeline(StandardScaler + SVR)
+│   ├── GB_Regg_Classifi_.ipynb              # GradientBoostingRegressor & GradientBoostingClassifier
+│   ├── AdaBoost_Classifi.ipynb              # AdaBoostClassifier on synthetic classification data
+│   └── Heterogeneous_EnsembleLearning.ipynb # Voting & Stacking (Classifiers and Regressors)
+│
+└── NovaGen/
+    ├── novagen_dataset.csv                  # Health & lifestyle dataset (9,549 records, 23 columns)
+    └── Code.ipynb                           # 9-model classification benchmark & accuracy comparison
 ```
 
 ---
@@ -246,6 +250,29 @@ Machine-Learning-Journey/
   - **Stacking Classifier (`StackingClassifier`):** Train Accuracy: **97.46%** | Test Accuracy: **95.15%** | Macro F1: **0.95** (⭐ **Outperformed Voting**).
   - **Voting & Stacking Regressors (`VotingRegressor` & `StackingRegressor`):** Ensembled `LinearRegression`, `SVR`, and `DecisionTreeRegressor` for continuous target prediction.
 
+### 11. NovaGen Health Risk Prediction (9-Model Classification Benchmark)
+- **Folder:** [`NovaGen/`](./NovaGen/)
+- **Notebook:** [`Code.ipynb`](./NovaGen/Code.ipynb)
+- **Dataset:** `novagen_dataset.csv` (9,549 records, 22 input features covering vitals, lifestyle, medical history, diet type, and blood group; binary `Target`)
+- **Objective:** Benchmark 9 supervised classification and ensemble algorithms on a large health & lifestyle dataset, judging performance by test accuracy, generalization gap, and F1-score.
+- **Key Steps:**
+  - Verified zero missing values across all 23 columns.
+  - Stratified Train-Test split (67% train, 33% test, `stratify=y`, `random_state=42` → 3,152 test samples).
+  - Feature standardization with `StandardScaler` (`fit_transform` on `X_train`, `transform` on `X_test`).
+- **Model Leaderboard (Ranked by Testing Accuracy):**
+
+| Rank | Model | Train Accuracy | Test Accuracy | Macro F1 | Verdict |
+| :---: | :--- | :---: | :---: | :---: | :--- |
+| 🥇 **1** | **Gradient Boosting (`n_estimators=250, lr=0.1, max_depth=3`)** | 94.78% | **94.07%** | **0.94** | **Best Model** — highest accuracy (+3.97% over 2nd) & minimal overfitting |
+| 🥈 **2** | **Stacking Classifier (`LR + KNN + RF`)** | 90.68% | **90.10%** | **0.90** | **Best Meta-Ensemble** — improves over all three base models |
+| 🥉 **3** | **K-Nearest Neighbors (`n_neighbors=15`)** | 90.62% | **89.82%** | **0.90** | **Best Single Base Model** — strong non-linear local boundary fit |
+| 4 | **Voting Classifier (`Hard Voting: LR + KNN + RF`)** | 87.15% | **86.80%** | **0.87** | Solid ensemble gain over `LR`/`RF`, slightly held back by majority vote |
+| 5 | **AdaBoost (`n_estimators=50, lr=1.0`)** | 82.84% | **82.39%** | **0.82** | Modest boost over shallow tree, underfits compared to Gradient Boosting |
+| 6 | **Random Forest (`n_estimators=301, max_depth=3`)** | 82.80% | **82.30%** | **0.82** | Strong class-1 recall (0.90), constrained by `max_depth=3` |
+| 7 | **Logistic Regression (`liblinear`)** | 81.79% | **81.50%** | **0.81** | Stable linear baseline with lowest train-test gap (0.29%) |
+| 8 | **Gaussian Naive Bayes (`GaussianNB`)** | 81.07% | **80.43%** | **0.80** | Fast baseline, limited by feature-independence assumption |
+| 9 | **Decision Tree (`max_depth=3`)** | 80.96% | **80.20%** | **0.80** | Underfits complex 22-feature interactions due to shallow depth |
+
 ---
 
 ## 🛠️ Getting Started
@@ -299,5 +326,6 @@ Make sure you have Python 3.8+ installed.
 - [x] Boosting Algorithms (AdaBoost & Gradient Boosting)
 - [x] Heterogeneous Ensembles (Voting & Stacking Classifiers/Regressors)
 - [x] Support Vector Machines (SVC & SVR) — Kernels, `LinearSVR`, & `GridSearchCV` Tuning
+- [x] End-to-End Multi-Model Benchmarking (NovaGen Health Risk Prediction)
 - [ ] K-Means Clustering
 - [ ] Neural Networks & Deep Learning Basics
