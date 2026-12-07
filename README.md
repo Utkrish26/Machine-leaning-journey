@@ -53,9 +53,12 @@ Machine-Learning-Journey/
 │   ├── AdaBoost_Classifi.ipynb              # AdaBoostClassifier on synthetic classification data
 │   └── Heterogeneous_EnsembleLearning.ipynb # Voting & Stacking (Classifiers and Regressors)
 │
-└── NovaGen/
-    ├── novagen_dataset.csv                  # Health & lifestyle dataset (9,549 records, 23 columns)
-    └── Code.ipynb                           # 9-model classification benchmark & accuracy comparison
+├── NovaGen/
+│   ├── novagen_dataset.csv                  # Health & lifestyle dataset (9,549 records, 23 columns)
+│   └── Code.ipynb                           # 9-model classification benchmark & accuracy comparison
+│
+└── K-Means Clustering/
+    └── Untitled.ipynb                       # K-Means Clustering, Elbow Method, KneeLocator & Silhouette Score
 ```
 
 ---
@@ -273,6 +276,18 @@ Machine-Learning-Journey/
 | 8 | **Gaussian Naive Bayes (`GaussianNB`)** | 81.07% | **80.43%** | **0.80** | Fast baseline, limited by feature-independence assumption |
 | 9 | **Decision Tree (`max_depth=3`)** | 80.96% | **80.20%** | **0.80** | Underfits complex 22-feature interactions due to shallow depth |
 
+### 12. K-Means Clustering & Optimal $k$ Selection (Unsupervised Learning)
+- **Folder:** [`K-Means Clustering/`](./K-Means%20Clustering/)
+- **Notebook:** [`Untitled.ipynb`](./K-Means%20Clustering/Untitled.ipynb)
+- **Dataset:** Synthetic 2D isotropic Gaussian blobs (`make_blobs`, 2,000 samples, 2 features, 4 centers, `random_state=42`)
+- **Objective:** Perform unsupervised clustering using `KMeans` and identify the optimal cluster count ($k$) using quantitative validation methods.
+- **Key Steps & Techniques:**
+  - Visualized raw unlabeled feature distributions and clustered assignments via Seaborn scatter plots.
+  - Trained `KMeans(n_clusters=4, random_state=42)` using `fit_predict()`.
+  - **Elbow Method (WCSS):** Computed Within-Cluster Sum of Squares (`inertia_`) across $k = 1 \dots 20$ and plotted the inertia curve.
+  - **Automated Knee Detection (`kneed`):** Applied `KneeLocator(curve='convex', direction='decreasing')` to programmatically pinpoint **`Best k = 4`**.
+  - **Silhouette Analysis:** Computed `silhouette_score` across $k = 2 \dots 20$ and plotted the curve to evaluate cluster cohesion and separation.
+
 ---
 
 ## 🛠️ Getting Started
@@ -327,5 +342,5 @@ Make sure you have Python 3.8+ installed.
 - [x] Heterogeneous Ensembles (Voting & Stacking Classifiers/Regressors)
 - [x] Support Vector Machines (SVC & SVR) — Kernels, `LinearSVR`, & `GridSearchCV` Tuning
 - [x] End-to-End Multi-Model Benchmarking (NovaGen Health Risk Prediction)
-- [ ] K-Means Clustering
+- [x] K-Means Clustering (Elbow Method, `KneeLocator` & Silhouette Score)
 - [ ] Neural Networks & Deep Learning Basics
