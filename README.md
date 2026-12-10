@@ -57,8 +57,22 @@ Machine-Learning-Journey/
 │   ├── novagen_dataset.csv                  # Health & lifestyle dataset (9,549 records, 23 columns)
 │   └── Code.ipynb                           # 9-model classification benchmark & accuracy comparison
 │
-└── K-Means Clustering/
-    └── Untitled.ipynb                       # K-Means Clustering, Elbow Method, KneeLocator & Silhouette Score
+├── K-Means Clustering/
+│   └── K-Means_Code.ipynb                   # K-Means Clustering, Elbow Method, KneeLocator & Silhouette Score
+│
+├── HierarchicalClutering/
+│   └── HierarchicalClustering.ipynb         # Agglomerative Clustering & Ward Dendrogram on Iris
+│
+├── DBSCAN_Clustering/
+│   └── DBSCAN_Code.ipynb                    # Density-based clustering (DBSCAN vs K-Means on make_moons)
+│
+├── Anomaly_Detection/
+│   ├── thyroid_dataset.csv                  # Thyroid anomaly dataset (6,916 records, 22 columns)
+│   ├── DBSCAN.ipynb                         # DBSCAN clustering & outlier detection on noisy moons
+│   └── Isolation_Forest.ipynb               # Isolation Forest anomaly detection (WIP)
+│
+└── PCA/
+    └── PCA_iris_dataset.ipynb               # Principal Component Analysis (4D → 2D) on Iris dataset
 ```
 
 ---
@@ -278,7 +292,7 @@ Machine-Learning-Journey/
 
 ### 12. K-Means Clustering & Optimal $k$ Selection (Unsupervised Learning)
 - **Folder:** [`K-Means Clustering/`](./K-Means%20Clustering/)
-- **Notebook:** [`Untitled.ipynb`](./K-Means%20Clustering/Untitled.ipynb)
+- **Notebook:** [`K-Means_Code.ipynb`](./K-Means%20Clustering/K-Means_Code.ipynb)
 - **Dataset:** Synthetic 2D isotropic Gaussian blobs (`make_blobs`, 2,000 samples, 2 features, 4 centers, `random_state=42`)
 - **Objective:** Perform unsupervised clustering using `KMeans` and identify the optimal cluster count ($k$) using quantitative validation methods.
 - **Key Steps & Techniques:**
@@ -287,6 +301,43 @@ Machine-Learning-Journey/
   - **Elbow Method (WCSS):** Computed Within-Cluster Sum of Squares (`inertia_`) across $k = 1 \dots 20$ and plotted the inertia curve.
   - **Automated Knee Detection (`kneed`):** Applied `KneeLocator(curve='convex', direction='decreasing')` to programmatically pinpoint **`Best k = 4`**.
   - **Silhouette Analysis:** Computed `silhouette_score` across $k = 2 \dots 20$ and plotted the curve to evaluate cluster cohesion and separation.
+
+### 13. Hierarchical Clustering & Dendrogram Analysis
+- **Folder:** [`HierarchicalClutering/`](./HierarchicalClutering/)
+- **Notebook:** [`HierarchicalClustering.ipynb`](./HierarchicalClutering/HierarchicalClustering.ipynb)
+- **Dataset:** Scikit-Learn Iris dataset (`load_iris`, 150 samples, 4 features)
+- **Objective:** Group unlabeled Iris samples bottom-up using Agglomerative Hierarchical Clustering and visualize cluster merges with a dendrogram.
+- **Key Steps:**
+  - Standardized features using `StandardScaler`.
+  - Built the hierarchical linkage matrix via SciPy's `linkage(X_scaled, method="ward")` and plotted the full **Dendrogram** (`dendrogram(Z)`).
+  - Fitted `AgglomerativeClustering(n_clusters=3)` and visualized the resulting clusters.
+
+### 14. Density-Based Clustering (DBSCAN vs. K-Means)
+- **Folder:** [`DBSCAN_Clustering/`](./DBSCAN_Clustering/)
+- **Notebook:** [`DBSCAN_Code.ipynb`](./DBSCAN_Clustering/DBSCAN_Code.ipynb)
+- **Dataset:** Non-linear interlocking crescents (`make_moons`, 1,000 samples, `noise=0.09`, `random_state=42`)
+- **Objective:** Demonstrate why centroid-based K-Means struggles on non-convex shapes and how density-based **DBSCAN** solves it.
+- **Key Steps:**
+  - Standardized coordinates with `StandardScaler`.
+  - Applied `KneeLocator` + `KMeans` (`k = 4`), illustrating how K-Means splits crescent shapes linearly.
+  - Applied `DBSCAN(eps=0.25, min_samples=10)` to cleanly separate the two moon clusters and identify boundary noise.
+
+### 15. Anomaly & Outlier Detection
+- **Folder:** [`Anomaly_Detection/`](./Anomaly_Detection/)
+- **Notebooks & Dataset:**
+  - [`DBSCAN.ipynb`](./Anomaly_Detection/DBSCAN.ipynb): Applied `DBSCAN(eps=0.25, min_samples=4)` on standardized `make_moons` (500 samples, `noise=0.1`) to isolate dense clusters from noise points (`-1` outlier label).
+  - [`thyroid_dataset.csv`](./Anomaly_Detection/thyroid_dataset.csv) & [`Isolation_Forest.ipynb`](./Anomaly_Detection/Isolation_Forest.ipynb): Thyroid medical outlier dataset (6,916 records, 22 columns including `TSH`, `T3_measured`, `TT4_measured`, `Outlier_label`) prepared for Isolation Forest modeling *(work in progress)*.
+
+### 16. Principal Component Analysis (Dimensionality Reduction)
+- **Folder:** [`PCA/`](./PCA/)
+- **Notebook:** [`PCA_iris_dataset.ipynb`](./PCA/PCA_iris_dataset.ipynb)
+- **Dataset:** Scikit-Learn Iris dataset (`load_iris`, 150 samples, 4 features)
+- **Objective:** Compress 4-dimensional Iris features into 2 orthogonal principal components while maximizing retained variance.
+- **Key Steps & Results:**
+  - Standardized input features with `StandardScaler` prior to eigendecomposition.
+  - Fitted `PCA(n_components=2)` reducing feature shape from `(150, 4)` to `(150, 2)`.
+  - **Explained Variance Ratio:** `PC1 = 72.96%` and `PC2 = 22.85%` (**~95.81%** cumulative variance retained in 2D).
+  - Inspected principal component loadings (`pca.components_`) and plotted 2D projections colored by species.
 
 ---
 
@@ -343,4 +394,8 @@ Make sure you have Python 3.8+ installed.
 - [x] Support Vector Machines (SVC & SVR) — Kernels, `LinearSVR`, & `GridSearchCV` Tuning
 - [x] End-to-End Multi-Model Benchmarking (NovaGen Health Risk Prediction)
 - [x] K-Means Clustering (Elbow Method, `KneeLocator` & Silhouette Score)
+- [x] Hierarchical Clustering (Ward Linkage & Dendrograms)
+- [x] Density-Based Clustering (`DBSCAN`) & Noise Detection
+- [x] Dimensionality Reduction with Principal Component Analysis (`PCA`)
+- [ ] Anomaly Detection (Isolation Forest on Thyroid Dataset)
 - [ ] Neural Networks & Deep Learning Basics
