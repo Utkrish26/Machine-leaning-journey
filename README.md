@@ -69,10 +69,14 @@ Machine-Learning-Journey/
 ├── Anomaly_Detection/
 │   ├── thyroid_dataset.csv                  # Thyroid anomaly dataset (6,916 records, 22 columns)
 │   ├── DBSCAN.ipynb                         # DBSCAN clustering & outlier detection on noisy moons
-│   └── Isolation_Forest.ipynb               # Isolation Forest anomaly detection (WIP)
+│   └── Isolation_Forest.ipynb               # Isolation Forest anomaly detection & PCA visualization
 │
-└── PCA/
-    └── PCA_iris_dataset.ipynb               # Principal Component Analysis (4D → 2D) on Iris dataset
+├── PCA/
+│   └── PCA_iris_dataset.ipynb               # Principal Component Analysis (4D → 2D) on Iris dataset
+│
+└── SmartCart_Clustering_System/
+    ├── smartcart_customers.csv              # Customer personality & spending dataset (2,240 records)
+    └── Code.ipynb                           # Data cleaning, feature engineering & preprocessing (WIP)
 ```
 
 ---
@@ -326,7 +330,7 @@ Machine-Learning-Journey/
 - **Folder:** [`Anomaly_Detection/`](./Anomaly_Detection/)
 - **Notebooks & Dataset:**
   - [`DBSCAN.ipynb`](./Anomaly_Detection/DBSCAN.ipynb): Applied `DBSCAN(eps=0.25, min_samples=4)` on standardized `make_moons` (500 samples, `noise=0.1`) to isolate dense clusters from noise points (`-1` outlier label).
-  - [`thyroid_dataset.csv`](./Anomaly_Detection/thyroid_dataset.csv) & [`Isolation_Forest.ipynb`](./Anomaly_Detection/Isolation_Forest.ipynb): Thyroid medical outlier dataset (6,916 records, 22 columns including `TSH`, `T3_measured`, `TT4_measured`, `Outlier_label`) prepared for Isolation Forest modeling *(work in progress)*.
+  - [`thyroid_dataset.csv`](./Anomaly_Detection/thyroid_dataset.csv) & [`Isolation_Forest.ipynb`](./Anomaly_Detection/Isolation_Forest.ipynb): Applied `StandardScaler` and `IsolationForest(n_estimators=100, random_state=42)` on the 6,916-record thyroid medical dataset (21 features), then projected the results onto 2D space via `PCA` to visualize detected anomalies vs. inliers.
 
 ### 16. Principal Component Analysis (Dimensionality Reduction)
 - **Folder:** [`PCA/`](./PCA/)
@@ -338,6 +342,20 @@ Machine-Learning-Journey/
   - Fitted `PCA(n_components=2)` reducing feature shape from `(150, 4)` to `(150, 2)`.
   - **Explained Variance Ratio:** `PC1 = 72.96%` and `PC2 = 22.85%` (**~95.81%** cumulative variance retained in 2D).
   - Inspected principal component loadings (`pca.components_`) and plotted 2D projections colored by species.
+
+### 17. SmartCart Customer Segmentation (Data Cleaning & Feature Engineering)
+- **Folder:** [`SmartCart_Clustering_System/`](./SmartCart_Clustering_System/)
+- **Notebook:** [`Code.ipynb`](./SmartCart_Clustering_System/Code.ipynb)
+- **Dataset:** `smartcart_customers.csv` (2,240 customer records, 22 raw features covering demographics, enrollment dates, category spending, and purchase channels)
+- **Objective:** Clean, engineer domain features, and prepare a compact customer dataset for unsupervised segmentation *(clustering stage in progress)*.
+- **Key Steps Completed:**
+  - **Missing Value Imputation:** Imputed 24 missing `Income` entries using the mean income.
+  - **Feature Engineering:**
+    - Derived `Age` from `Year_Birth`.
+    - Computed `Cust_Tenure` (in days) from `Dt_Customer` relative to the newest customer date.
+    - Aggregated `Total_spending` across all 6 product categories (`MntWines` through `MntGoldProds`) and `Total_child` from `Kidhome + Teenhome`.
+  - **Categorical Consolidation:** Grouped `Education` into 3 clean tiers (`UnderGraduate`, `Graduate`, `PostGraduate`) and `Marital_Status` into `Married` vs. `Single`.
+  - **Dimensional Reduction by Cleanup:** Dropped 11 redundant raw columns (`ID`, `Year_Birth`, `Dt_Customer`, `Kidhome`, `Teenhome`, and individual `Mnt*` columns), producing `cleaned_data` with shape `(2240, 15)`.
 
 ---
 
@@ -397,5 +415,7 @@ Make sure you have Python 3.8+ installed.
 - [x] Hierarchical Clustering (Ward Linkage & Dendrograms)
 - [x] Density-Based Clustering (`DBSCAN`) & Noise Detection
 - [x] Dimensionality Reduction with Principal Component Analysis (`PCA`)
-- [ ] Anomaly Detection (Isolation Forest on Thyroid Dataset)
+- [x] Anomaly Detection (Isolation Forest + PCA Visualization on Thyroid Dataset)
+- [x] Domain Feature Engineering & Data Cleaning (SmartCart Customer Dataset)
+- [ ] Customer Segmentation Modeling (SmartCart Clustering)
 - [ ] Neural Networks & Deep Learning Basics
