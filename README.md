@@ -1,286 +1,222 @@
 # 🚀 Machine Learning Journey
 
-Welcome to my Machine Learning Journey repository! Here, I document my progress, experiments, implementations, and projects as I learn machine learning from fundamental algorithms to advanced techniques.
+Welcome to my Machine Learning Journey repository! Here, I document my progress, experiments, implementations, and end-to-end projects as I learn machine learning — from foundational Supervised and Unsupervised algorithms to Deep Learning with PyTorch.
 
 ---
 
 ## 📂 Repository Structure
 
 ```text
-Machine-Learning-Journey/
+Machine-learning-journey/
 │
 ├── .gitignore
 ├── README.md
 ├── requirements.txt
 │
-├── LinearRegression/
-│   ├── insurance.csv                # Medical insurance cost dataset
-│   └── code.ipynb                   # Implementation of Linear Regression model
+├── 01_supervised_learning/
+│   ├── 01_regression/
+│   │   ├── linear_regression_insurance/
+│   │   │   ├── insurance.csv                      # Medical insurance cost dataset (1,338 records)
+│   │   │   └── insurance_linear_regression.ipynb  # Multiple Linear Regression & R² evaluation
+│   │   ├── decision_tree_regressor.ipynb          # Diabetes Regression, overfitting & pruning
+│   │   └── svr_diabetes.ipynb                     # Support Vector Regression (SVR, LinearSVR & GridSearchCV)
+│   │
+│   ├── 02_classification/
+│   │   ├── heart_disease/
+│   │   │   ├── 1-heart.csv                        # Heart disease clinical dataset (303 records)
+│   │   │   ├── logistic_regression_heart.ipynb    # Logistic Regression & StandardScaler comparison
+│   │   │   ├── gaussian_naive_bayes_heart.ipynb   # Probabilistic classification using GaussianNB
+│   │   │   └── knn_heart_pipeline.ipynb           # KNN, GridSearchCV & Scikit-Learn Pipelines
+│   │   ├── employee_turnover_regularization/
+│   │   │   ├── employee_turnover.csv              # Employee attrition dataset (1,350 records)
+│   │   │   └── l1_l2_regularization.ipynb         # Logistic Regression with L1 (Lasso) & L2 (Ridge)
+│   │   ├── decision_tree_titanic.ipynb            # Titanic Classification, Pre-Pruning & CCP Post-Pruning
+│   │   └── svc_iris.ipynb                         # Support Vector Classifier (Kernels & C-tuning)
+│   │
+│   └── 03_ensemble_learning/
+│       ├── random_forest_bagging_titanic.ipynb    # Random Forest (OOB Score) & Bagging on Titanic
+│       ├── bagging_svc.ipynb                      # BaggingClassifier with Pipeline(StandardScaler + SVC)
+│       ├── bagging_svr.ipynb                      # BaggingRegressor with Pipeline(StandardScaler + SVR)
+│       ├── adaboost_classifier.ipynb              # AdaBoostClassifier on synthetic data
+│       ├── gradient_boosting.ipynb                # GradientBoostingRegressor & GradientBoostingClassifier
+│       └── voting_and_stacking.ipynb              # Heterogeneous Ensembles (Voting & Stacking)
 │
-├── Houseprice Prediction/
-│   ├── HousePricePrediction.csv     # House pricing dataset
-│   └── Code.ipynb                   # EDA, preprocessing, and Linear Regression
+├── 02_unsupervised_learning/
+│   ├── kmeans_clustering.ipynb                    # K-Means, Elbow Method, KneeLocator & Silhouette Score
+│   ├── hierarchical_clustering_iris.ipynb         # Agglomerative Clustering & Ward Dendrogram on Iris
+│   ├── dbscan_moons.ipynb                         # Density-based clustering (DBSCAN vs K-Means on moons)
+│   ├── pca_iris.ipynb                             # Principal Component Analysis (4D → 2D) on Iris
+│   └── anomaly_detection/
+│       ├── thyroid_dataset.csv                    # Thyroid medical outlier dataset (6,916 records)
+│       ├── dbscan_outliers.ipynb                  # DBSCAN outlier detection on noisy moons
+│       └── isolation_forest_thyroid.ipynb         # Isolation Forest anomaly detection & PCA visualization
 │
-├── LogisticRegression/
-│   ├── 1-heart.csv                  # Heart disease clinical dataset
-│   ├── Code.ipynb                   # Logistic Regression & feature standardization
-│   ├── GaussianNaiveBayes.ipynb     # Probabilistic classification using Gaussian NB
-│   └── KNN.ipynb                    # KNN classification, GridSearchCV & ML Pipelines
+├── 03_deep_learning/
+│   └── 01_pytorch_perceptron.ipynb                # PyTorch CUDA setup & single artificial neuron (nn.Linear)
 │
-├── EmployeePrediction/
-│   ├── employee_turnover.csv        # Employee workplace & turnover dataset
-│   └── Code.ipynb                   # Logistic Regression with L1 (Lasso) & L2 (Ridge) Regularization
-│
-├── SpeciesPredictionIrisFlower/
-│   ├── Iris.csv                     # Iris flower dataset (3 species)
-│   └── code.ipynb                   # Multi-class classification (Logistic Regression, KNN, Naive Bayes)
-│
-├── DecisionTree/
-│   ├── shop_smart_ecommerce.csv     # E-commerce shopper session dataset (12,330 records)
-│   ├── DecisionTree_Classifier.ipynb # Titanic Classification, Pre-Pruning & Post-Pruning (CCP)
-│   ├── DecisionTree_Regressor.ipynb  # Diabetes Regression, Overfitting Analysis & Pruning
-│   └── ShopSmart_E-Commerce.ipynb    # E-Commerce Purchase Prediction, EDA & Imbalanced F1 Tuning
-│
-├── SVM/
-│   ├── svc_implementation.ipynb      # Support Vector Classifier (Kernels & C-parameter tuning)
-│   └── SVR_implementation.ipynb      # Support Vector Regression (SVR, LinearSVR & GridSearchCV)
-│
-├── RandomForest/
-│   ├── RF_Classifier.ipynb                  # Random Forest (OOB Score) & Bagging Classifier on Titanic
-│   ├── SVC_Bagging.ipynb                    # BaggingClassifier with Pipeline(StandardScaler + SVC)
-│   ├── SVR_Bagging.ipynb                    # BaggingRegressor with Pipeline(StandardScaler + SVR)
-│   ├── GB_Regg_Classifi_.ipynb              # GradientBoostingRegressor & GradientBoostingClassifier
-│   ├── AdaBoost_Classifi.ipynb              # AdaBoostClassifier on synthetic classification data
-│   └── Heterogeneous_EnsembleLearning.ipynb # Voting & Stacking (Classifiers and Regressors)
-│
-├── NovaGen/
-│   ├── novagen_dataset.csv                  # Health & lifestyle dataset (9,549 records, 23 columns)
-│   └── Code.ipynb                           # 9-model classification benchmark & accuracy comparison
-│
-├── K-Means Clustering/
-│   └── K-Means_Code.ipynb                   # K-Means Clustering, Elbow Method, KneeLocator & Silhouette Score
-│
-├── HierarchicalClutering/
-│   └── HierarchicalClustering.ipynb         # Agglomerative Clustering & Ward Dendrogram on Iris
-│
-├── DBSCAN_Clustering/
-│   └── DBSCAN_Code.ipynb                    # Density-based clustering (DBSCAN vs K-Means on make_moons)
-│
-├── Anomaly_Detection/
-│   ├── thyroid_dataset.csv                  # Thyroid anomaly dataset (6,916 records, 22 columns)
-│   ├── DBSCAN.ipynb                         # DBSCAN clustering & outlier detection on noisy moons
-│   └── Isolation_Forest.ipynb               # Isolation Forest anomaly detection & PCA visualization
-│
-├── PCA/
-│   └── PCA_iris_dataset.ipynb               # Principal Component Analysis (4D → 2D) on Iris dataset
-│
-└── SmartCart_Clustering_System/
-    ├── smartcart_customers.csv              # Customer personality & spending dataset (2,240 records)
-    └── Code.ipynb                           # Data cleaning, feature engineering & preprocessing (WIP)
+└── 04_projects/
+    ├── house_price_prediction/
+    │   ├── HousePricePrediction.csv               # House pricing dataset (2,919 records)
+    │   └── house_price_eda_regression.ipynb       # EDA, imputation, IQR outliers & Linear Regression
+    ├── iris_species_benchmark/
+    │   ├── Iris.csv                               # Iris flower dataset (150 records)
+    │   └── iris_pipeline_comparison.ipynb         # Multi-class Pipelines (LogReg, KNN, GaussianNB)
+    ├── shopsmart_ecommerce_churn/
+    │   ├── shop_smart_ecommerce.csv               # E-commerce sessions dataset (12,330 records)
+    │   └── shopsmart_decision_tree.ipynb          # Imbalanced classification, EDA & F1-score tuning
+    ├── novagen_health_risk_benchmark/
+    │   ├── novagen_dataset.csv                    # Health & lifestyle dataset (9,549 records)
+    │   └── novagen_9_model_benchmark.ipynb        # 9-model classification benchmark & leaderboard
+    └── smartcart_customer_segmentation/
+        ├── smartcart_customers.csv                # Customer personality & spending dataset (2,240 records)
+        └── smartcart_clustering.ipynb             # Data cleaning, feature engineering & preprocessing (WIP)
 ```
 
 ---
 
-## 📌 Projects & Topics Covered
+## 📌 Topics & Implementations
 
-### 1. Medical Insurance Cost Prediction (Linear Regression)
-- **Folder:** [`LinearRegression/`](./LinearRegression/)
-- **Notebook:** [`code.ipynb`](./LinearRegression/code.ipynb)
-- **Dataset:** `insurance.csv` (1,338 records with columns: `age`, `sex`, `bmi`, `children`, `smoker`, `region`, `charges`)
-- **Objective:** Predict individual medical charges billed by health insurance based on patient attributes.
-- **Key Steps:**
-  - Exploratory Data Analysis (EDA) using Seaborn scatter plots (`bmi` vs. `charges` colored by `smoker`).
-  - Feature selection and categorical mapping (`sex`: female=1, male=0; `smoker`: yes=1, no=0).
-  - Train-Test split (80% train, 20% test).
-  - Model fitting with Scikit-Learn's `LinearRegression`.
-  - Model evaluation using $R^2$ Score and Adjusted $R^2$.
+## 01. Supervised Learning
 
-### 2. House Price Prediction (Advanced Regression & EDA)
-- **Folder:** [`Houseprice Prediction/`](./Houseprice%20Prediction/)
-- **Notebook:** [`Code.ipynb`](./Houseprice%20Prediction/Code.ipynb)
-- **Dataset:** `HousePricePrediction.csv` (2,919 records, features including lot area, building type, overall condition, year built, basement area, etc.)
-- **Objective:** Predict residential house sale prices based on physical, zoning, and structural features.
-- **Key Steps:**
-  - In-depth Exploratory Data Analysis & descriptive statistics.
-  - Missing value diagnosis and handling (`MSZoning`, `Exterior1st`, `BsmtFinSF2`, `TotalBsmtSF`).
-  - Outlier detection using the Interquartile Range (IQR) method on `LotArea` and `SalePrice`.
-  - One-hot encoding of categorical features with `pd.get_dummies`.
-  - Train-Validation split (80% train, 20% validation).
-  - Model fitting with Scikit-Learn's `LinearRegression`.
-  - Model evaluation using $R^2$ Score (~0.62) and Adjusted $R^2$ (~0.56).
-  - Scatter plot visualization of actual vs. predicted house prices with reference regression line.
+### A. Regression ([`01_regression/`](./01_supervised_learning/01_regression/))
 
-### 3. Heart Disease Classification & Algorithm Comparison
-- **Folder:** [`LogisticRegression/`](./LogisticRegression/)
-- **Dataset:** `1-heart.csv` (303 records, 14 medical features: `age`, `sex`, `cp`, `trestbps`, `chol`, `fbs`, `restecg`, `thalach`, `exang`, `oldpeak`, `slope`, `ca`, `thal`, `target`)
-- **Objective:** Predict the presence of heart disease (binary classification: 1 = disease, 0 = no disease) using and comparing multiple classification algorithms:
+#### 1. Medical Insurance Cost Prediction (Multiple Linear Regression)
+- **Folder:** [`linear_regression_insurance/`](./01_supervised_learning/01_regression/linear_regression_insurance/)
+- **Notebook:** [`insurance_linear_regression.ipynb`](./01_supervised_learning/01_regression/linear_regression_insurance/insurance_linear_regression.ipynb)
+- **Dataset:** `insurance.csv` (1,338 records: `age`, `sex`, `bmi`, `children`, `smoker`, `region`, `charges`)
+- **Key Steps:** Seaborn EDA (`bmi` vs. `charges` by `smoker`), binary encoding, 80/20 train-test split, `LinearRegression`, and evaluation via $R^2$ and Adjusted $R^2$.
 
-#### A. Logistic Regression & Standardization ([`Code.ipynb`](./LogisticRegression/Code.ipynb))
-- Evaluated baseline model on unscaled vs. standardized features (`StandardScaler`).
-- Applied `fit_transform()` on `X_train` and `transform()` on `X_test` to prevent data leakage.
-- **Unscaled Performance:** Accuracy: ~88.52% | Precision: ~87.88% | Recall: ~90.62% | F1: ~89.23%
-- **Standardized Performance:** Accuracy: ~85.25% | Precision: ~87.10% | Recall: ~84.38% | F1: ~85.71%
+#### 2. Diabetes Progression (Decision Tree Regression & Pruning)
+- **Notebook:** [`decision_tree_regressor.ipynb`](./01_supervised_learning/01_regression/decision_tree_regressor.ipynb)
+- **Dataset:** Scikit-Learn Diabetes dataset (`load_diabetes`, 10 numerical features)
+- **Key Results (70/30 Split):**
+  - **Unpruned `DecisionTreeRegressor()`:** Memorized training data (`MSE train: 0.0`, `R² train: 1.0`) and overfit badly (`MSE test: 5970.66`, `R² test: -0.106`).
+  - **Pre-Pruned (`max_depth=7`, `min_samples_leaf=20`):** Reduced overfitting and improved generalization (`MSE test: 3177.66`, `R² test: 0.411`). Visualized both trees via `plot_tree()`.
 
-#### B. Gaussian Naive Bayes ([`GaussianNaiveBayes.ipynb`](./LogisticRegression/GaussianNaiveBayes.ipynb))
-- Probabilistic classification assuming feature independence and normal distributions (`GaussianNB`).
-- **Performance:** Accuracy: **86.89%** | Precision: **90.00%** | Recall: **84.38%**
+#### 3. Diabetes Progression (Support Vector Regression)
+- **Notebook:** [`svr_diabetes.ipynb`](./01_supervised_learning/01_regression/svr_diabetes.ipynb)
+- **Dataset:** Scikit-Learn Diabetes dataset (`load_diabetes`, 442 records, 70/30 split) with target standardization (`StandardScaler` on `y`).
+- **Key Results:**
+  - **Kernel Comparison (`SVR`):** RBF (`Test R²: 0.4884`) ⭐ > Linear (`0.4434`) > Polynomial (`0.2420`).
+  - **`GridSearchCV` (5-fold CV):** Best params `C=10, epsilon=0.1, kernel='linear'` → Test $R^2$: **0.4744**.
+  - **`LinearSVR` (`C=10, epsilon=0.1`):** Test $R^2$: **0.4746**.
 
-#### C. K-Nearest Neighbors (KNN), GridSearchCV & ML Pipelines ([`KNN.ipynb`](./LogisticRegression/KNN.ipynb))
-- Feature standardization using `StandardScaler` to ensure unbiased distance measurements.
-- Manual tuning across neighbor counts ($k \in [5, 7, 9, 13]$):
-  - **$k = 7$:** Accuracy: **91.80%** | Precision: **93.55%** | Recall: **90.62%**
-- **Automated Hyperparameter Optimization (`GridSearchCV`):** 5-fold cross-validation searching over 14 candidate values of $k$ ([3 to 31]) optimizing for recall.
-- **Scikit-Learn Pipeline (`Pipeline`):** Bundled `StandardScaler` and `KNeighborsClassifier` into a unified pipeline within `GridSearchCV` (`knn__n_neighbors = 27`), ensuring strict isolation and zero leakage across cross-validation folds.
+---
 
-### 4. Employee Turnover Prediction (Regularized Logistic Regression)
-- **Folder:** [`EmployeePrediction/`](./EmployeePrediction/)
-- **Notebook:** [`Code.ipynb`](./EmployeePrediction/Code.ipynb)
-- **Dataset:** `employee_turnover.csv` (1,350 records, 16 features including job satisfaction, monthly income, distance from home, work-life balance, and interaction terms)
-- **Objective:** Predict whether an employee will leave the company (`Employee_Turnover`: 1 = leave, 0 = stay).
-- **Key Steps & Regularization Comparison:**
-  - Missing value audit and feature/target separation.
-  - Train-Test split (80% train, 20% test, `random_state=42`).
-  - Trained three variants of Logistic Regression:
-    1. **Baseline**: Unregularized default Logistic Regression.
-    2. **L1 Lasso (`C=0.5`, solver=`liblinear`)**: Encourages coefficient sparsity and feature selection.
-    3. **L2 Ridge (`C=1.0`)**: Penalizes large coefficient weights to reduce overfitting.
-  - Performance Results:
-    - **Baseline Accuracy:** ~85.93% (F1: 0.84 on turnover class)
-    - **L1 Lasso Accuracy:** **~87.04%** (F1: **0.86** on turnover class — top performer)
-    - **L2 Ridge Accuracy:** ~85.93% (F1: 0.84 on turnover class)
-  - Detailed classification reports comparing precision, recall, and F1 across all models.
+### B. Classification ([`02_classification/`](./01_supervised_learning/02_classification/))
 
-### 5. Iris Flower Species Prediction (Multi-Class Classification & Pipelines)
-- **Folder:** [`SpeciesPredictionIrisFlower/`](./SpeciesPredictionIrisFlower/)
-- **Notebook:** [`code.ipynb`](./SpeciesPredictionIrisFlower/code.ipynb)
-- **Dataset:** `Iris.csv` (150 records, 4 features: `SepalLengthCm`, `SepalWidthCm`, `PetalLengthCm`, `PetalWidthCm`, target: `Species`)
-- **Objective:** Classify flower species into 3 categories (*Setosa*, *Versicolor*, *Virginica*) and benchmark multiple algorithms using end-to-end ML pipelines.
-- **Key Steps & Techniques:**
-  - Encoded target categories into numerical labels using `LabelEncoder`.
-  - EDA with Seaborn scatter plots examining petal length vs. width across species.
-  - Train-Test split (80% train, 20% test) with **Stratified Sampling** (`stratify=y`, `random_state=42`) ensuring identical class proportions across train and test sets.
-  - Leveraged `Pipeline` and `GridSearchCV` (5-fold CV) across 3 models:
-    1. **Logistic Regression (Pipeline with StandardScaler):** Accuracy: **93.33%** | Macro F1: **0.93**
-    2. **KNN (Pipeline + GridSearchCV over $k \in [3, 5, 7, 9]$):** Accuracy: **93.33%** | Macro F1: **0.93**
-    3. **Gaussian Naive Bayes (`GaussianNB`):** **Accuracy: 96.67%** | Macro F1: **0.97** (⭐ **Top Performer** — 29/30 correct predictions)
-  - Full evaluation with multi-class Confusion Matrices and Classification Reports.
+#### 1. Heart Disease Classification & Preprocessing ([`heart_disease/`](./01_supervised_learning/02_classification/heart_disease/))
+- **Dataset:** `1-heart.csv` (303 records, 14 clinical attributes, 80/20 split, `random_state=42`).
+- **Logistic Regression & Standardization ([`logistic_regression_heart.ipynb`](./01_supervised_learning/02_classification/heart_disease/logistic_regression_heart.ipynb)):**
+  - Applied `fit_transform()` on `X_train` and `transform()` on `X_test` to prevent data leakage.
+  - **Unscaled:** Accuracy: **88.52%** | Precision: 87.88% | Recall: 90.62% | F1: 89.23%
+  - **Standardized:** Accuracy: **85.25%** | Precision: 87.10% | Recall: 84.38% | F1: 85.71%
+- **Gaussian Naive Bayes ([`gaussian_naive_bayes_heart.ipynb`](./01_supervised_learning/02_classification/heart_disease/gaussian_naive_bayes_heart.ipynb)):**
+  - Probabilistic classification (`GaussianNB`): Accuracy: **86.89%** | Precision: **90.00%** | Recall: **84.38%**.
+- **KNN, `GridSearchCV` & ML Pipelines ([`knn_heart_pipeline.ipynb`](./01_supervised_learning/02_classification/heart_disease/knn_heart_pipeline.ipynb)):**
+  - Tuned $k \in [5, 7, 9, 13]$ on scaled features; **$k = 7$** achieved **91.80%** accuracy (Precision: 93.55%, Recall: 90.62%).
+  - Automated 5-fold `GridSearchCV` over 14 $k$ values ([3–31]) optimizing recall, and bundled `StandardScaler` + `KNeighborsClassifier` inside a leakage-free Scikit-Learn `Pipeline` (`knn__n_neighbors = 27`).
 
-### 6. Titanic Survival Prediction (Decision Tree Classification & Pruning)
-- **Folder:** [`DecisionTree/`](./DecisionTree/)
-- **Notebook:** [`DecisionTree_Classifier.ipynb`](./DecisionTree/DecisionTree_Classifier.ipynb)
-- **Dataset:** Titanic passenger dataset via Seaborn (891 records; features: `pclass`, `sex`, `age`, `embarked`, `fare`, target: `survived`)
-- **Objective:** Predict passenger survival (binary classification: 0 = Died, 1 = Survived) using Decision Trees while mastering tree pruning to resolve overfitting.
-- **Key Steps & Techniques:**
-  - Missing value imputation using `SimpleImputer` (median for `age`, most frequent for `embarked`).
-  - Categorical feature encoding using `LabelEncoder` (`sex`, `embarked`).
-  - Train-Test split (67% train, 33% test, `random_state=42`).
-  - **Baseline Decision Tree:** Default unconstrained model achieving **74.58%** accuracy (exhibiting significant overfitting). Visualized full complex tree with `plot_tree()`.
-  - **Pre-Pruning Experiments:**
-    - Tuned `max_depth` across $[2, 3, \dots, 10]$, boosting test accuracy to **81.69%** (depth=3) and **82.37%** (depth=8).
-    - Tuned `min_samples_split` across $[5, 10, \dots, 30]$ with `max_depth=4` (~81.02% accuracy).
-  - **Post-Pruning (Cost Complexity Pruning / CCP):**
-    - Extracted effective pruning path alphas via `cost_complexity_pruning_path()`.
-    - Trained a spectrum of pruned trees across all candidate `ccp_alphas` to identify the optimal complexity parameter (`best_alpha \approx 0.00179`, test accuracy: **82.37%**).
-    - Built a robust, highly interpretable final model combining optimal `ccp_alpha` and `max_depth=4` (test accuracy: **81.02%**).
-    - Visualized the final clean, pruned decision tree structure using `plot_tree()`.
+#### 2. Employee Turnover Regularization ([`employee_turnover_regularization/`](./01_supervised_learning/02_classification/employee_turnover_regularization/))
+- **Notebook:** [`l1_l2_regularization.ipynb`](./01_supervised_learning/02_classification/employee_turnover_regularization/l1_l2_regularization.ipynb)
+- **Dataset:** `employee_turnover.csv` (1,350 records, 16 features, 80/20 split)
+- **Regularization Comparison:**
+  - **Baseline Logistic Regression:** Accuracy: **85.93%** (F1: 0.84)
+  - **L1 Lasso (`C=0.5`, `liblinear`):** Accuracy: **87.04%** (F1: **0.86** — ⭐ Top Performer)
+  - **L2 Ridge (`C=1.0`):** Accuracy: **85.93%** (F1: 0.84)
 
-### 7. Diabetes Progression Prediction (Decision Tree Regression & Overfitting Control)
-- **Folder:** [`DecisionTree/`](./DecisionTree/)
-- **Notebook:** [`DecisionTree_Regressor.ipynb`](./DecisionTree/DecisionTree_Regressor.ipynb)
-- **Dataset:** Scikit-Learn Diabetes dataset (`load_diabetes`, 10 numerical features, continuous disease progression target)
-- **Objective:** Predict continuous disease progression scores using `DecisionTreeRegressor` and address severe overfitting via pre-pruning.
-- **Key Steps & Results:**
-  - Train-Test split (70% train, 30% test, `random_state=42`).
-  - **Unpruned Baseline (`DecisionTreeRegressor()`):**
-    - Memorized training data (`MSE train: 0.0`, `R² train: 1.0`) and failed to generalize (`MSE test: 5970.66`, `R² test: -0.106`).
-  - **Pre-Pruned Model (`max_depth=7`, `min_samples_leaf=20`):**
-    - Dramatically reduced overfitting and improved test generalization (`MSE test: 3177.66`, `R² test: 0.411`).
-  - Visualized both unpruned and pruned regression trees using `plot_tree()`.
+#### 3. Titanic Survival (Decision Tree Classification & Pruning)
+- **Notebook:** [`decision_tree_titanic.ipynb`](./01_supervised_learning/02_classification/decision_tree_titanic.ipynb)
+- **Dataset:** Titanic via Seaborn (891 records, 67/33 split), imputed with `SimpleImputer` and encoded with `LabelEncoder`.
+- **Key Results:**
+  - **Baseline Decision Tree:** **74.58%** accuracy (overfit).
+  - **Pre-Pruning:** Tuned `max_depth` (`81.69%` at depth=3; `82.37%` at depth=8) and `min_samples_split`.
+  - **Post-Pruning (Cost Complexity Pruning):** Computed `cost_complexity_pruning_path()` (`best_alpha ≈ 0.00179`, **82.37%** accuracy); built clean final model with `ccp_alpha` + `max_depth=4` (**81.02%**).
 
-### 8. ShopSmart E-Commerce Purchase Prediction (Imbalanced Classification & EDA)
-- **Folder:** [`DecisionTree/`](./DecisionTree/)
-- **Notebook:** [`ShopSmart_E-Commerce.ipynb`](./DecisionTree/ShopSmart_E-Commerce.ipynb)
-- **Dataset:** `shop_smart_ecommerce.csv` (12,330 online shopping sessions, 18 features including page durations, bounce/exit rates, page values, traffic type, visitor type, and `Revenue` target)
-- **Objective:** Predict whether an online shopping session ends in a purchase (`Revenue`: True/False) on a heavily imbalanced dataset (~84.53% False vs. ~15.47% True).
-- **Key Steps & Techniques:**
-  - Comprehensive EDA: null/duplicate checks, numerical histograms, categorical countplots, class imbalance analysis, and numerical correlation heatmap.
-  - Stratified Train-Test split (80% train, 20% test, `stratify=y`, `random_state=42`) on 10 numerical behavioral features.
-  - Evaluated using **F1-Score** (suited for imbalanced classes) instead of raw accuracy.
-  - **Baseline Decision Tree:** Achieved `F1 = 0.512`.
-  - **Pre-Pruning Hyperparameter Tuning (`max_depth` from 2 to 10):**
-    - Optimal depth found at **`max_depth = 3`**, boosting **`F1 Score` to `0.626`**.
-  - Plotted the final best-performing tree (`max_depth=3`) with `plot_tree()`.
+#### 4. Iris Species Classification (Support Vector Classifier)
+- **Notebook:** [`svc_iris.ipynb`](./01_supervised_learning/02_classification/svc_iris.ipynb)
+- **Dataset:** Iris (`load_iris`, 150 records, 67/33 stratified split, `StandardScaler`).
+- **Kernel Comparison:** **Linear (`96.00%`, ⭐ Best)** > RBF (`94.00%`) = Sigmoid (`94.00%`) > Polynomial (`90.00%`).
+- **Regularization Tuning (`C` in `[0.5, 1, 2, 3, 4, 5]`):** `C = 1, 4, 5` achieved **94.00%**, `C = 0.5, 2, 3` achieved **92.00%**.
 
-### 9. Support Vector Machines (Classification & Regression)
-- **Folder:** [`SVM/`](./SVM/)
+---
 
-#### A. Iris Species Classification ([`svc_implementation.ipynb`](./SVM/svc_implementation.ipynb))
-- **Dataset:** Scikit-Learn Iris dataset (`datasets.load_iris`, 150 records, 4 sepal/petal features, 3 target classes)
-- **Objective:** Classify Iris species using Support Vector Classification (`SVC`) while comparing kernel functions and tuning the regularization parameter $C$.
-- **Key Steps & Results:**
-  - Stratified Train-Test split (67% train, 33% test, `stratify=y`, `random_state=42`).
-  - Feature scaling with `StandardScaler` (`fit_transform` on `X_train`, `transform` on `X_test`) — critical for margin-based SVM optimization.
-  - **Kernel Comparison:**
-    - **Linear (`kernel="linear"`):** **Accuracy: 96.00%** | Macro F1: **0.96** (⭐ **Top Performer**)
-    - **RBF (Default):** Accuracy: **94.00%** | Macro F1: **0.94**
-    - **Sigmoid (`kernel="sigmoid"`):** Accuracy: **94.00%** | Macro F1: **0.94**
-    - **Polynomial (`kernel="poly"`):** Accuracy: **90.00%** | Macro F1: **0.90**
-  - **Regularization Tuning (`C` across `[0.5, 1, 2, 3, 4, 5]` with RBF kernel):**
-    - `C = 1, 4, 5` achieved **94.00%** accuracy, while `C = 0.5, 2, 3` achieved **92.00%**.
+### C. Ensemble Learning ([`03_ensemble_learning/`](./01_supervised_learning/03_ensemble_learning/))
 
-#### B. Diabetes Progression Regression ([`SVR_implementation.ipynb`](./SVM/SVR_implementation.ipynb))
-- **Dataset:** Scikit-Learn Diabetes dataset (`datasets.load_diabetes`, 442 records, 10 numerical features)
-- **Objective:** Predict continuous disease progression scores using `SVR` and `LinearSVR` with target scaling.
-- **Key Steps & Results:**
-  - Train-Test split (70% train, 30% test, `random_state=42`) and target standardization (`StandardScaler` on `y`).
-  - **Kernel Comparison:**
-    - **RBF (Default):** Train $R^2$: **0.6596** | Test $R^2$: **0.4884** (⭐ **Top Performer**)
-    - **Linear (`kernel="linear"`):** Train $R^2$: **0.4519** | Test $R^2$: **0.4434**
-    - **Polynomial (`kernel="poly"`):** Train $R^2$: **0.5791** | Test $R^2$: **0.2420**
-  - **Hyperparameter Tuning (`GridSearchCV`, 5-fold CV over `C`, `kernel`, `epsilon`):**
-    - Best parameters: `C=10`, `epsilon=0.1`, `kernel='linear'` → Test $R^2$: **0.4744**.
-  - **`LinearSVR` (`C=10`, `epsilon=0.1`, `max_iter=5000`):** Test $R^2$: **0.4746**.
+- **Random Forest & Bagging on Titanic ([`random_forest_bagging_titanic.ipynb`](./01_supervised_learning/03_ensemble_learning/random_forest_bagging_titanic.ipynb)):**
+  - Decision Tree (`max_depth=4`): `82.46%` test accuracy (`84.75%` train).
+  - Random Forest (`n_estimators=501`, `oob_score=True`, `max_depth=4`): OOB Score **82.18%** | Test Accuracy **81.72%**.
+  - Bagging Classifier (`n_estimators=201`): `77.24%` (`DecisionTreeClassifier` base) and `79.85%` (`LogisticRegression` base).
+- **Bagging with SVM/SVR ([`bagging_svc.ipynb`](./01_supervised_learning/03_ensemble_learning/bagging_svc.ipynb) & [`bagging_svr.ipynb`](./01_supervised_learning/03_ensemble_learning/bagging_svr.ipynb)):**
+  - `BaggingClassifier` + `SVC` on Iris: **92.00%** vs. **94.00%** single `SVC`.
+  - `BaggingRegressor` + `SVR` on Diabetes: **0.1655** test $R^2$ vs. **0.4884** single `SVR`.
+  - **Key Insight:** Low-variance models like SVM/SVR generally do not benefit from bagging compared to high-variance Decision Trees.
+- **AdaBoost Classifier ([`adaboost_classifier.ipynb`](./01_supervised_learning/03_ensemble_learning/adaboost_classifier.ipynb)):**
+  - `AdaBoostClassifier(n_estimators=50, learning_rate=1.0)` on synthetic data (1,000 samples, 70/30 split) → Train: **91.57%** | Test: **85.67%**.
+- **Gradient Boosting ([`gradient_boosting.ipynb`](./01_supervised_learning/03_ensemble_learning/gradient_boosting.ipynb)):**
+  - `GradientBoostingRegressor` (`make_regression`, 2,000 samples): **$R^2 = 0.9616$**.
+  - `GradientBoostingClassifier` (`make_classification`, 1,000 samples): **93.00%** accuracy.
+- **Heterogeneous Ensembles ([`voting_and_stacking.ipynb`](./01_supervised_learning/03_ensemble_learning/voting_and_stacking.ipynb)):**
+  - Combined `LogisticRegression`/`LinearRegression`, `SVC`/`SVR`, and `DecisionTree`:
+  - `VotingClassifier`: Train **93.43%** | Test **90.91%**.
+  - `StackingClassifier`: Train **97.46%** | Test **95.15%** (⭐ Outperformed Voting).
+  - Also implemented `VotingRegressor` and `StackingRegressor`.
 
-### 10. Ensemble Learning: Random Forest, Bagging, Boosting & Stacking
-- **Folder:** [`RandomForest/`](./RandomForest/)
+---
 
-#### A. Random Forest & Bagging Classifier ([`RF_Classifier.ipynb`](./RandomForest/RF_Classifier.ipynb))
-- **Dataset:** Titanic dataset via Seaborn (`pclass`, `sex`, `fare`, `embarked`, `age`; target: `survived`), preprocessed with `SimpleImputer` and `LabelEncoder` (70/30 split).
-- **Models Compared:**
-  - **Decision Tree (`max_depth=4`):** Train Accuracy: `84.75%` | Test Accuracy: `82.46%`.
-  - **Random Forest (`n_estimators=501`, `oob_score=True`, `max_depth=4`):** Out-of-Bag (OOB) Score: `82.18%` | Test Accuracy: `81.72%`.
-  - **Bagging Classifier (`n_estimators=201`):** `77.24%` test accuracy with `DecisionTreeClassifier` base; `79.85%` with `LogisticRegression` base.
+## 02. Unsupervised Learning ([`02_unsupervised_learning/`](./02_unsupervised_learning/))
 
-#### B. Bagging with Support Vector Machines ([`SVC_Bagging.ipynb`](./RandomForest/SVC_Bagging.ipynb) & [`SVR_Bagging.ipynb`](./RandomForest/SVR_Bagging.ipynb))
-- **SVC Bagging (Iris Dataset):** Wrapped `Pipeline(StandardScaler + SVC)` inside `BaggingClassifier(n_estimators=10)` → **92.00%** test accuracy vs. **94.00%** single `SVC`.
-- **SVR Bagging (Diabetes Dataset):** Wrapped `Pipeline(StandardScaler + SVR)` inside `BaggingRegressor(n_estimators=51)` → **0.1655** test $R^2$ vs. **0.4884** single `SVR`.
-- **Key Insight:** Unlike high-variance Decision Trees, low-variance models like SVM/SVR generally do not benefit from bagging and may lose performance when trained on bootstrap subsamples.
+- **K-Means Clustering ([`kmeans_clustering.ipynb`](./02_unsupervised_learning/kmeans_clustering.ipynb)):**
+  - Clustered 2,000 synthetic 2D blobs (`make_blobs`, 4 centers) and determined optimal $k$ using the **Elbow Method (WCSS)**, automated `kneed.KneeLocator` (**`Best k = 4`**), and **Silhouette Score** ($k = 2 \dots 20$).
+- **Hierarchical Clustering ([`hierarchical_clustering_iris.ipynb`](./02_unsupervised_learning/hierarchical_clustering_iris.ipynb)):**
+  - Standardized Iris features, plotted a Ward linkage **Dendrogram** (`scipy.cluster.hierarchy.linkage`), and fitted `AgglomerativeClustering(n_clusters=3)`.
+- **DBSCAN Clustering ([`dbscan_moons.ipynb`](./02_unsupervised_learning/dbscan_moons.ipynb)):**
+  - Compared `KMeans` (`k=4` via `KneeLocator`) vs. `DBSCAN(eps=0.25, min_samples=10)` on standardized `make_moons` (1,000 samples), demonstrating DBSCAN's strength on non-convex crescent clusters.
+- **Principal Component Analysis ([`pca_iris.ipynb`](./02_unsupervised_learning/pca_iris.ipynb)):**
+  - Reduced standardized Iris data from 4D to 2D via `PCA(n_components=2)`, preserving **95.81%** cumulative variance (`PC1 = 72.96%`, `PC2 = 22.85%`), inspected component loadings, and plotted 2D projections.
+- **Anomaly & Outlier Detection ([`anomaly_detection/`](./02_unsupervised_learning/anomaly_detection/)):**
+  - [`dbscan_outliers.ipynb`](./02_unsupervised_learning/anomaly_detection/dbscan_outliers.ipynb): Isolated dense clusters from `-1` noise/outlier points using `DBSCAN(eps=0.25, min_samples=4)` on noisy moons (500 samples).
+  - [`isolation_forest_thyroid.ipynb`](./02_unsupervised_learning/anomaly_detection/isolation_forest_thyroid.ipynb): Applied `StandardScaler` + `IsolationForest(n_estimators=100, random_state=42)` on `thyroid_dataset.csv` (6,916 records, 21 features) and visualized anomalies vs. inliers in 2D via `PCA`.
 
-#### C. Gradient Boosting Regression & Classification ([`GB_Regg_Classifi_.ipynb`](./RandomForest/GB_Regg_Classifi_.ipynb))
-- **Gradient Boosting Regressor:** Trained on synthetic regression data (`make_regression`, 2,000 samples, 10 features) with `n_estimators=500`, `learning_rate=0.05`, `max_depth=3`, `subsample=0.8` → **$R^2 = 0.9616$**.
-- **Gradient Boosting Classifier:** Trained on synthetic classification data (`make_classification`, 1,000 samples, 20 features) with `learning_rate=0.5`, `n_estimators=250`, `max_depth=3` → **93.00%** accuracy.
+---
 
-#### D. AdaBoost Classification ([`AdaBoost_Classifi.ipynb`](./RandomForest/AdaBoost_Classifi.ipynb))
-- **Dataset:** Synthetic classification dataset (`make_classification`, 1,000 samples, 20 features, 70/30 split, `random_state=42`).
-- **Model:** `AdaBoostClassifier(n_estimators=50, learning_rate=1.0, random_state=42)`.
-- **Performance:** Train Accuracy: **91.57%** | Test Accuracy: **85.67%** | Macro F1: **0.86**.
+## 03. Deep Learning ([`03_deep_learning/`](./03_deep_learning/))
 
-#### E. Heterogeneous Ensembles: Voting & Stacking ([`Heterogeneous_EnsembleLearning.ipynb`](./RandomForest/Heterogeneous_EnsembleLearning.ipynb))
-- Combined diverse model families (`LogisticRegression`/`LinearRegression`, `SVC`/`SVR`, and `DecisionTreeClassifier`/`DecisionTreeRegressor` with `max_depth=3`) on synthetic datasets (1,000 samples, 67/33 split):
-  - **Voting Classifier (`VotingClassifier`):** Train Accuracy: **93.43%** | Test Accuracy: **90.91%** | Macro F1: **0.91**.
-  - **Stacking Classifier (`StackingClassifier`):** Train Accuracy: **97.46%** | Test Accuracy: **95.15%** | Macro F1: **0.95** (⭐ **Outperformed Voting**).
-  - **Voting & Stacking Regressors (`VotingRegressor` & `StackingRegressor`):** Ensembled `LinearRegression`, `SVR`, and `DecisionTreeRegressor` for continuous target prediction.
+- **PyTorch Setup & Single Perceptron ([`01_pytorch_perceptron.ipynb`](./03_deep_learning/01_pytorch_perceptron.ipynb)):**
+  - Verified **PyTorch (`2.7.1+cu118`)** with CUDA GPU acceleration (`NVIDIA GeForce RTX 4050 Laptop GPU`).
+  - Built a single linear neuron using `nn.Linear(in_features=3, out_features=1)` (`torch.manual_seed(42)`).
+  - Ran a forward pass on input tensor `[1.0, 2.0, 3.0]` (`output = 1.5244`) and manually verified $y = W \cdot x + b$ via `neuron.weight @ inputs + neuron.bias`.
 
-### 11. NovaGen Health Risk Prediction (9-Model Classification Benchmark)
-- **Folder:** [`NovaGen/`](./NovaGen/)
-- **Notebook:** [`Code.ipynb`](./NovaGen/Code.ipynb)
-- **Dataset:** `novagen_dataset.csv` (9,549 records, 22 input features covering vitals, lifestyle, medical history, diet type, and blood group; binary `Target`)
-- **Objective:** Benchmark 9 supervised classification and ensemble algorithms on a large health & lifestyle dataset, judging performance by test accuracy, generalization gap, and F1-score.
-- **Key Steps:**
-  - Verified zero missing values across all 23 columns.
-  - Stratified Train-Test split (67% train, 33% test, `stratify=y`, `random_state=42` → 3,152 test samples).
-  - Feature standardization with `StandardScaler` (`fit_transform` on `X_train`, `transform` on `X_test`).
-- **Model Leaderboard (Ranked by Testing Accuracy):**
+---
+
+## 04. End-to-End Projects ([`04_projects/`](./04_projects/))
+
+### 1. House Price Prediction (Advanced Regression & EDA)
+- **Folder:** [`house_price_prediction/`](./04_projects/house_price_prediction/)
+- **Notebook:** [`house_price_eda_regression.ipynb`](./04_projects/house_price_prediction/house_price_eda_regression.ipynb)
+- **Dataset:** `HousePricePrediction.csv` (2,919 records)
+- **Highlights:** Missing value handling (`MSZoning`, `Exterior1st`, `BsmtFinSF2`, `TotalBsmtSF`), IQR outlier analysis, `pd.get_dummies` one-hot encoding, 80/20 split, `LinearRegression` ($R^2 \approx 0.62$, Adjusted $R^2 \approx 0.56$), and actual vs. predicted scatter visualization.
+
+### 2. Iris Species Pipeline Benchmark
+- **Folder:** [`iris_species_benchmark/`](./04_projects/iris_species_benchmark/)
+- **Notebook:** [`iris_pipeline_comparison.ipynb`](./04_projects/iris_species_benchmark/iris_pipeline_comparison.ipynb)
+- **Dataset:** `Iris.csv` (150 records, 3 classes)
+- **Highlights:** `LabelEncoder`, stratified 80/20 split (`stratify=y`), and 5-fold `GridSearchCV` + `Pipeline`:
+  - **Gaussian Naive Bayes (`GaussianNB`):** **96.67%** accuracy | Macro F1: **0.97** (⭐ Top Performer)
+  - **Logistic Regression (`Pipeline` + `StandardScaler`):** **93.33%** accuracy | Macro F1: **0.93**
+  - **KNN (`Pipeline` + `GridSearchCV`):** **93.33%** accuracy | Macro F1: **0.93**
+
+### 3. ShopSmart E-Commerce Purchase Prediction (Imbalanced Classification)
+- **Folder:** [`shopsmart_ecommerce_churn/`](./04_projects/shopsmart_ecommerce_churn/)
+- **Notebook:** [`shopsmart_decision_tree.ipynb`](./04_projects/shopsmart_ecommerce_churn/shopsmart_decision_tree.ipynb)
+- **Dataset:** `shop_smart_ecommerce.csv` (12,330 sessions; ~84.53% False vs. ~15.47% True)
+- **Highlights:** Full EDA (histograms, countplots, correlation heatmap), stratified 80/20 split, and F1-score tuning across `max_depth` $[2 \dots 10]$: baseline `F1 = 0.512` → optimal **`max_depth = 3`** boosted **`F1 = 0.626`**.
+
+### 4. NovaGen Health Risk Prediction (9-Model Benchmark)
+- **Folder:** [`novagen_health_risk_benchmark/`](./04_projects/novagen_health_risk_benchmark/)
+- **Notebook:** [`novagen_9_model_benchmark.ipynb`](./04_projects/novagen_health_risk_benchmark/novagen_9_model_benchmark.ipynb)
+- **Dataset:** `novagen_dataset.csv` (9,549 records, 22 health/lifestyle features, 67/33 stratified split, `StandardScaler`)
+- **Leaderboard (Ranked by Testing Accuracy):**
 
 | Rank | Model | Train Accuracy | Test Accuracy | Macro F1 | Verdict |
 | :---: | :--- | :---: | :---: | :---: | :--- |
@@ -294,68 +230,11 @@ Machine-Learning-Journey/
 | 8 | **Gaussian Naive Bayes (`GaussianNB`)** | 81.07% | **80.43%** | **0.80** | Fast baseline, limited by feature-independence assumption |
 | 9 | **Decision Tree (`max_depth=3`)** | 80.96% | **80.20%** | **0.80** | Underfits complex 22-feature interactions due to shallow depth |
 
-### 12. K-Means Clustering & Optimal $k$ Selection (Unsupervised Learning)
-- **Folder:** [`K-Means Clustering/`](./K-Means%20Clustering/)
-- **Notebook:** [`K-Means_Code.ipynb`](./K-Means%20Clustering/K-Means_Code.ipynb)
-- **Dataset:** Synthetic 2D isotropic Gaussian blobs (`make_blobs`, 2,000 samples, 2 features, 4 centers, `random_state=42`)
-- **Objective:** Perform unsupervised clustering using `KMeans` and identify the optimal cluster count ($k$) using quantitative validation methods.
-- **Key Steps & Techniques:**
-  - Visualized raw unlabeled feature distributions and clustered assignments via Seaborn scatter plots.
-  - Trained `KMeans(n_clusters=4, random_state=42)` using `fit_predict()`.
-  - **Elbow Method (WCSS):** Computed Within-Cluster Sum of Squares (`inertia_`) across $k = 1 \dots 20$ and plotted the inertia curve.
-  - **Automated Knee Detection (`kneed`):** Applied `KneeLocator(curve='convex', direction='decreasing')` to programmatically pinpoint **`Best k = 4`**.
-  - **Silhouette Analysis:** Computed `silhouette_score` across $k = 2 \dots 20$ and plotted the curve to evaluate cluster cohesion and separation.
-
-### 13. Hierarchical Clustering & Dendrogram Analysis
-- **Folder:** [`HierarchicalClutering/`](./HierarchicalClutering/)
-- **Notebook:** [`HierarchicalClustering.ipynb`](./HierarchicalClutering/HierarchicalClustering.ipynb)
-- **Dataset:** Scikit-Learn Iris dataset (`load_iris`, 150 samples, 4 features)
-- **Objective:** Group unlabeled Iris samples bottom-up using Agglomerative Hierarchical Clustering and visualize cluster merges with a dendrogram.
-- **Key Steps:**
-  - Standardized features using `StandardScaler`.
-  - Built the hierarchical linkage matrix via SciPy's `linkage(X_scaled, method="ward")` and plotted the full **Dendrogram** (`dendrogram(Z)`).
-  - Fitted `AgglomerativeClustering(n_clusters=3)` and visualized the resulting clusters.
-
-### 14. Density-Based Clustering (DBSCAN vs. K-Means)
-- **Folder:** [`DBSCAN_Clustering/`](./DBSCAN_Clustering/)
-- **Notebook:** [`DBSCAN_Code.ipynb`](./DBSCAN_Clustering/DBSCAN_Code.ipynb)
-- **Dataset:** Non-linear interlocking crescents (`make_moons`, 1,000 samples, `noise=0.09`, `random_state=42`)
-- **Objective:** Demonstrate why centroid-based K-Means struggles on non-convex shapes and how density-based **DBSCAN** solves it.
-- **Key Steps:**
-  - Standardized coordinates with `StandardScaler`.
-  - Applied `KneeLocator` + `KMeans` (`k = 4`), illustrating how K-Means splits crescent shapes linearly.
-  - Applied `DBSCAN(eps=0.25, min_samples=10)` to cleanly separate the two moon clusters and identify boundary noise.
-
-### 15. Anomaly & Outlier Detection
-- **Folder:** [`Anomaly_Detection/`](./Anomaly_Detection/)
-- **Notebooks & Dataset:**
-  - [`DBSCAN.ipynb`](./Anomaly_Detection/DBSCAN.ipynb): Applied `DBSCAN(eps=0.25, min_samples=4)` on standardized `make_moons` (500 samples, `noise=0.1`) to isolate dense clusters from noise points (`-1` outlier label).
-  - [`thyroid_dataset.csv`](./Anomaly_Detection/thyroid_dataset.csv) & [`Isolation_Forest.ipynb`](./Anomaly_Detection/Isolation_Forest.ipynb): Applied `StandardScaler` and `IsolationForest(n_estimators=100, random_state=42)` on the 6,916-record thyroid medical dataset (21 features), then projected the results onto 2D space via `PCA` to visualize detected anomalies vs. inliers.
-
-### 16. Principal Component Analysis (Dimensionality Reduction)
-- **Folder:** [`PCA/`](./PCA/)
-- **Notebook:** [`PCA_iris_dataset.ipynb`](./PCA/PCA_iris_dataset.ipynb)
-- **Dataset:** Scikit-Learn Iris dataset (`load_iris`, 150 samples, 4 features)
-- **Objective:** Compress 4-dimensional Iris features into 2 orthogonal principal components while maximizing retained variance.
-- **Key Steps & Results:**
-  - Standardized input features with `StandardScaler` prior to eigendecomposition.
-  - Fitted `PCA(n_components=2)` reducing feature shape from `(150, 4)` to `(150, 2)`.
-  - **Explained Variance Ratio:** `PC1 = 72.96%` and `PC2 = 22.85%` (**~95.81%** cumulative variance retained in 2D).
-  - Inspected principal component loadings (`pca.components_`) and plotted 2D projections colored by species.
-
-### 17. SmartCart Customer Segmentation (Data Cleaning & Feature Engineering)
-- **Folder:** [`SmartCart_Clustering_System/`](./SmartCart_Clustering_System/)
-- **Notebook:** [`Code.ipynb`](./SmartCart_Clustering_System/Code.ipynb)
-- **Dataset:** `smartcart_customers.csv` (2,240 customer records, 22 raw features covering demographics, enrollment dates, category spending, and purchase channels)
-- **Objective:** Clean, engineer domain features, and prepare a compact customer dataset for unsupervised segmentation *(clustering stage in progress)*.
-- **Key Steps Completed:**
-  - **Missing Value Imputation:** Imputed 24 missing `Income` entries using the mean income.
-  - **Feature Engineering:**
-    - Derived `Age` from `Year_Birth`.
-    - Computed `Cust_Tenure` (in days) from `Dt_Customer` relative to the newest customer date.
-    - Aggregated `Total_spending` across all 6 product categories (`MntWines` through `MntGoldProds`) and `Total_child` from `Kidhome + Teenhome`.
-  - **Categorical Consolidation:** Grouped `Education` into 3 clean tiers (`UnderGraduate`, `Graduate`, `PostGraduate`) and `Marital_Status` into `Married` vs. `Single`.
-  - **Dimensional Reduction by Cleanup:** Dropped 11 redundant raw columns (`ID`, `Year_Birth`, `Dt_Customer`, `Kidhome`, `Teenhome`, and individual `Mnt*` columns), producing `cleaned_data` with shape `(2240, 15)`.
+### 5. SmartCart Customer Segmentation (Feature Engineering & Cleaning)
+- **Folder:** [`smartcart_customer_segmentation/`](./04_projects/smartcart_customer_segmentation/)
+- **Notebook:** [`smartcart_clustering.ipynb`](./04_projects/smartcart_customer_segmentation/smartcart_clustering.ipynb)
+- **Dataset:** `smartcart_customers.csv` (2,240 customer records, 22 raw features)
+- **Highlights:** Mean imputation for 24 missing `Income` entries, domain feature engineering (`Age`, `Cust_Tenure`, `Total_spending`, `Total_child`), categorical consolidation (`Education` & `Marital_Status`), and pruning to `cleaned_data` `(2240, 15)` *(clustering stage in progress)*.
 
 ---
 
@@ -418,4 +297,5 @@ Make sure you have Python 3.8+ installed.
 - [x] Anomaly Detection (Isolation Forest + PCA Visualization on Thyroid Dataset)
 - [x] Domain Feature Engineering & Data Cleaning (SmartCart Customer Dataset)
 - [ ] Customer Segmentation Modeling (SmartCart Clustering)
-- [ ] Neural Networks & Deep Learning Basics
+- [x] Deep Learning Setup & Single Perceptron (`PyTorch`, CUDA & `nn.Linear`)
+- [ ] Multi-Layer Perceptrons (MLP), Activation Functions & Backpropagation
