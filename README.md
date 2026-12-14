@@ -69,7 +69,7 @@ Machine-learning-journey/
     │   └── novagen_9_model_benchmark.ipynb        # 9-model classification benchmark & leaderboard
     └── smartcart_customer_segmentation/
         ├── smartcart_customers.csv                # Customer personality & spending dataset (2,240 records)
-        └── smartcart_clustering.ipynb             # Data cleaning, feature engineering & preprocessing (WIP)
+        └── smartcart_clustering.ipynb             # Feature engineering, outlier removal, OneHotEncoder & 2D/3D PCA (WIP)
 ```
 
 ---
@@ -230,11 +230,17 @@ Machine-learning-journey/
 | 8 | **Gaussian Naive Bayes (`GaussianNB`)** | 81.07% | **80.43%** | **0.80** | Fast baseline, limited by feature-independence assumption |
 | 9 | **Decision Tree (`max_depth=3`)** | 80.96% | **80.20%** | **0.80** | Underfits complex 22-feature interactions due to shallow depth |
 
-### 5. SmartCart Customer Segmentation (Feature Engineering & Cleaning)
+### 5. SmartCart Customer Segmentation (Preprocessing, Outlier Removal & 2D/3D PCA)
 - **Folder:** [`smartcart_customer_segmentation/`](./04_projects/smartcart_customer_segmentation/)
 - **Notebook:** [`smartcart_clustering.ipynb`](./04_projects/smartcart_customer_segmentation/smartcart_clustering.ipynb)
 - **Dataset:** `smartcart_customers.csv` (2,240 customer records, 22 raw features)
-- **Highlights:** Mean imputation for 24 missing `Income` entries, domain feature engineering (`Age`, `Cust_Tenure`, `Total_spending`, `Total_child`), categorical consolidation (`Education` & `Marital_Status`), and pruning to `cleaned_data` `(2240, 15)` *(clustering stage in progress)*.
+- **Highlights:**
+  - Mean imputation for 24 missing `Income` entries and domain feature engineering (`Age`, `Cust_Tenure`, `Total_spending`, `Total_child`).
+  - Categorical consolidation (`Education` & `Marital_Status`) and pruning to 15 clean columns.
+  - **Outlier Detection & Removal:** Visualized distributions with `sns.pairplot` and filtered 4 extreme outliers (`Age < 100`, `Income < 600,000`), reducing rows from `2,240` to `2,236`.
+  - **Correlation Analysis:** Plotted numeric feature correlation heatmap (`sns.heatmap`).
+  - **Encoding & Scaling:** Applied `OneHotEncoder` on `Education` and `Marital_Status` (expanding to 18 features) followed by `StandardScaler`.
+  - **2D & 3D PCA Exploration:** Reduced 18 standardized features to 2D (**34.55%** variance: `[23.16%, 11.39%]`) and 3D (**44.95%** variance: `[23.16%, 11.39%, 10.41%]`) with Matplotlib 3D scatter visualization *(clustering stage next)*.
 
 ---
 
@@ -295,7 +301,7 @@ Make sure you have Python 3.8+ installed.
 - [x] Density-Based Clustering (`DBSCAN`) & Noise Detection
 - [x] Dimensionality Reduction with Principal Component Analysis (`PCA`)
 - [x] Anomaly Detection (Isolation Forest + PCA Visualization on Thyroid Dataset)
-- [x] Domain Feature Engineering & Data Cleaning (SmartCart Customer Dataset)
+- [x] Domain Feature Engineering, Outlier Removal, `OneHotEncoder` & 2D/3D PCA (SmartCart Customer Dataset)
 - [ ] Customer Segmentation Modeling (SmartCart Clustering)
 - [x] Deep Learning Setup & Single Perceptron (`PyTorch`, CUDA & `nn.Linear`)
 - [ ] Multi-Layer Perceptrons (MLP), Activation Functions & Backpropagation
