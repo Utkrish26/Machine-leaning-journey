@@ -52,7 +52,10 @@ Machine-learning-journey/
 │       └── isolation_forest_thyroid.ipynb         # Isolation Forest anomaly detection & PCA visualization
 │
 ├── 03_deep_learning/
-│   └── 01_pytorch_perceptron.ipynb                # PyTorch CUDA setup & single artificial neuron (nn.Linear)
+│   ├── 01_pytorch_perceptron.ipynb                # PyTorch CUDA setup & single artificial neuron (nn.Linear)
+│   └── ANN/
+│       ├── powerplant_data.csv                    # Combined cycle power plant dataset (9,568 records)
+│       └── ANN_Regressor.ipynb                    # PyTorch ANN Regression setup (TensorDataset, DataLoader, nn.Module)
 │
 └── 04_projects/
     ├── house_price_prediction/
@@ -69,7 +72,7 @@ Machine-learning-journey/
     │   └── novagen_9_model_benchmark.ipynb        # 9-model classification benchmark & leaderboard
     └── smartcart_customer_segmentation/
         ├── smartcart_customers.csv                # Customer personality & spending dataset (2,240 records)
-        └── smartcart_clustering.ipynb             # Feature engineering, outlier removal, OneHotEncoder & 2D/3D PCA (WIP)
+        └── smartcart_clustering.ipynb             # Full segmentation pipeline: EDA, PCA, K-Means & Agglomerative Clustering
 ```
 
 ---
@@ -186,6 +189,10 @@ Machine-learning-journey/
   - Verified **PyTorch (`2.7.1+cu118`)** with CUDA GPU acceleration (`NVIDIA GeForce RTX 4050 Laptop GPU`).
   - Built a single linear neuron using `nn.Linear(in_features=3, out_features=1)` (`torch.manual_seed(42)`).
   - Ran a forward pass on input tensor `[1.0, 2.0, 3.0]` (`output = 1.5244`) and manually verified $y = W \cdot x + b$ via `neuron.weight @ inputs + neuron.bias`.
+- **Artificial Neural Network Regressor ([`ANN/ANN_Regressor.ipynb`](./03_deep_learning/ANN/ANN_Regressor.ipynb)):**
+  - **Dataset:** [`powerplant_data.csv`](./03_deep_learning/ANN/powerplant_data.csv) (9,568 records; features: `AT`, `V`, `AP`, `RH`; target: `PE` energy output).
+  - **Pipeline Setup:** 67/33 train-test split, `StandardScaler`, PyTorch `torch.float32` tensor conversion, and `TensorDataset` / `DataLoader` (`batch_size=32`, `shuffle=True`).
+  - **Architecture (`nn.Module`):** `4 → 6 (ReLU) → 6 (ReLU) → 1 (ReLU)` configured with `nn.MSELoss()` and `optim.Adam()` *(training & evaluation loop next)*.
 
 ---
 
@@ -230,7 +237,7 @@ Machine-learning-journey/
 | 8 | **Gaussian Naive Bayes (`GaussianNB`)** | 81.07% | **80.43%** | **0.80** | Fast baseline, limited by feature-independence assumption |
 | 9 | **Decision Tree (`max_depth=3`)** | 80.96% | **80.20%** | **0.80** | Underfits complex 22-feature interactions due to shallow depth |
 
-### 5. SmartCart Customer Segmentation (Preprocessing, Outlier Removal & 2D/3D PCA)
+### 5. SmartCart Customer Segmentation (PCA, K-Means & Hierarchical Clustering)
 - **Folder:** [`smartcart_customer_segmentation/`](./04_projects/smartcart_customer_segmentation/)
 - **Notebook:** [`smartcart_clustering.ipynb`](./04_projects/smartcart_customer_segmentation/smartcart_clustering.ipynb)
 - **Dataset:** `smartcart_customers.csv` (2,240 customer records, 22 raw features)
@@ -238,9 +245,10 @@ Machine-learning-journey/
   - Mean imputation for 24 missing `Income` entries and domain feature engineering (`Age`, `Cust_Tenure`, `Total_spending`, `Total_child`).
   - Categorical consolidation (`Education` & `Marital_Status`) and pruning to 15 clean columns.
   - **Outlier Detection & Removal:** Visualized distributions with `sns.pairplot` and filtered 4 extreme outliers (`Age < 100`, `Income < 600,000`), reducing rows from `2,240` to `2,236`.
-  - **Correlation Analysis:** Plotted numeric feature correlation heatmap (`sns.heatmap`).
-  - **Encoding & Scaling:** Applied `OneHotEncoder` on `Education` and `Marital_Status` (expanding to 18 features) followed by `StandardScaler`.
-  - **2D & 3D PCA Exploration:** Reduced 18 standardized features to 2D (**34.55%** variance: `[23.16%, 11.39%]`) and 3D (**44.95%** variance: `[23.16%, 11.39%, 10.41%]`) with Matplotlib 3D scatter visualization *(clustering stage next)*.
+  - **Correlation Analysis, Encoding & Scaling:** Plotted correlation heatmap, applied `OneHotEncoder` (expanding to 18 features), and standardized with `StandardScaler`.
+  - **2D & 3D PCA Dimensionality Reduction:** Reduced 18 features to 2D (**34.55%** variance) and 3D (**44.95%** variance).
+  - **Optimal $k$ Selection:** Evaluated WCSS (`KneeLocator` → `Best k = 3`) and Silhouette Score ($k = 2 \dots 10$) on a dual-axis comparison plot, selecting **`k = 5`** near the curve intersection.
+  - **Customer Segmentation Modeling:** Fitted both **`KMeans(n_clusters=5)`** and **`AgglomerativeClustering(n_clusters=5)`** on 3D `X_pca` and visualized the 5 customer clusters in 3D scatter plots.
 
 ---
 
@@ -302,6 +310,7 @@ Make sure you have Python 3.8+ installed.
 - [x] Dimensionality Reduction with Principal Component Analysis (`PCA`)
 - [x] Anomaly Detection (Isolation Forest + PCA Visualization on Thyroid Dataset)
 - [x] Domain Feature Engineering, Outlier Removal, `OneHotEncoder` & 2D/3D PCA (SmartCart Customer Dataset)
-- [ ] Customer Segmentation Modeling (SmartCart Clustering)
+- [x] Customer Segmentation Modeling (SmartCart — K-Means & Agglomerative Clustering in 3D PCA)
 - [x] Deep Learning Setup & Single Perceptron (`PyTorch`, CUDA & `nn.Linear`)
-- [ ] Multi-Layer Perceptrons (MLP), Activation Functions & Backpropagation
+- [x] PyTorch ANN Architecture & `DataLoader` Pipeline (`ANN_Regressor` on Power Plant Data)
+- [ ] PyTorch Training Loop, Backpropagation & Model Evaluation
