@@ -55,7 +55,10 @@ Machine-learning-journey/
 │   ├── 01_pytorch_perceptron.ipynb                # PyTorch CUDA setup & single artificial neuron (nn.Linear)
 │   └── ANN/
 │       ├── powerplant_data.csv                    # Combined cycle power plant dataset (9,568 records)
-│       └── ANN_Regressor.ipynb                    # PyTorch ANN Regression setup (TensorDataset, DataLoader, nn.Module)
+│       ├── DateFruit_Dataset.csv                  # Date fruit morphological dataset (898 records, 7 classes)
+│       ├── ANN_Model.pt                           # Saved best PyTorch ANN Regressor weights
+│       ├── ANN_Regressor.ipynb                    # PyTorch ANN Regression (100 epochs, MSE & LinearRegression comparison)
+│       └── ANN_Clf.ipynb                          # PyTorch Multi-Class ANN Classifier (CrossEntropyLoss & 92.59% Acc)
 │
 └── 04_projects/
     ├── house_price_prediction/
@@ -191,8 +194,14 @@ Machine-learning-journey/
   - Ran a forward pass on input tensor `[1.0, 2.0, 3.0]` (`output = 1.5244`) and manually verified $y = W \cdot x + b$ via `neuron.weight @ inputs + neuron.bias`.
 - **Artificial Neural Network Regressor ([`ANN/ANN_Regressor.ipynb`](./03_deep_learning/ANN/ANN_Regressor.ipynb)):**
   - **Dataset:** [`powerplant_data.csv`](./03_deep_learning/ANN/powerplant_data.csv) (9,568 records; features: `AT`, `V`, `AP`, `RH`; target: `PE` energy output).
-  - **Pipeline Setup:** 67/33 train-test split, `StandardScaler`, PyTorch `torch.float32` tensor conversion, and `TensorDataset` / `DataLoader` (`batch_size=32`, `shuffle=True`).
-  - **Architecture (`nn.Module`):** `4 → 6 (ReLU) → 6 (ReLU) → 1 (ReLU)` configured with `nn.MSELoss()` and `optim.Adam()` *(training & evaluation loop next)*.
+  - **Architecture & Training:** `4 → 6 (ReLU) → 6 (ReLU) → 1 (ReLU)` trained for **100 epochs** (`batch_size=32`, `nn.MSELoss()`, `optim.Adam()`), saving the best model weights to [`ANN_Model.pt`](./03_deep_learning/ANN/ANN_Model.pt) and plotting loss curves.
+  - **Evaluation & Benchmark:**
+    - **ANN Regressor:** Train MSE: **20.35** | Test MSE: **19.27** | Test $R^2$: **0.9335** (⭐ **Outperformed Linear Regression**)
+    - **Linear Regression Baseline:** $R^2$: **0.9244**
+- **Artificial Neural Network Multi-Class Classifier ([`ANN/ANN_Clf.ipynb`](./03_deep_learning/ANN/ANN_Clf.ipynb)):**
+  - **Dataset:** [`DateFruit_Dataset.csv`](./03_deep_learning/ANN/DateFruit_Dataset.csv) (898 records, 34 morphological/color/texture features across 7 date fruit classes).
+  - **Pipeline & Architecture:** `LabelEncoder`, 67/33 split, `StandardScaler`, `DataLoader(batch_size=32)`, and `ANN_Clf(nn.Module)` (`34 → 64 (ReLU) → 64 (ReLU) → 7 Logits`) trained for **100 epochs** with `nn.CrossEntropyLoss()` and `optim.Adam()`.
+  - **Performance (`torch.softmax` + `argmax` on 297 test samples):** Test Accuracy: **92.59%** | Macro Avg F1: **0.91** | Weighted Avg F1: **0.93**.
 
 ---
 
@@ -313,4 +322,6 @@ Make sure you have Python 3.8+ installed.
 - [x] Customer Segmentation Modeling (SmartCart — K-Means & Agglomerative Clustering in 3D PCA)
 - [x] Deep Learning Setup & Single Perceptron (`PyTorch`, CUDA & `nn.Linear`)
 - [x] PyTorch ANN Architecture & `DataLoader` Pipeline (`ANN_Regressor` on Power Plant Data)
-- [ ] PyTorch Training Loop, Backpropagation & Model Evaluation
+- [x] PyTorch Training Loop, Backpropagation, Model Checkpointing (`ANN_Model.pt`) & Evaluation
+- [x] Multi-Class Deep Learning Classification (`CrossEntropyLoss` & Logits on Date Fruit Dataset)
+- [ ] Convolutional Neural Networks (CNNs) & Computer Vision
