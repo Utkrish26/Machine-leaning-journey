@@ -75,7 +75,7 @@ Machine-learning-journey/
     │   └── novagen_9_model_benchmark.ipynb        # 9-model classification benchmark & leaderboard
     └── smartcart_customer_segmentation/
         ├── smartcart_customers.csv                # Customer personality & spending dataset (2,240 records)
-        └── smartcart_clustering.ipynb             # Full segmentation pipeline: EDA, PCA, K-Means & Agglomerative Clustering
+        └── smartcart_clustering.ipynb             # End-to-end segmentation: EDA, PCA, K-Means/Agglomerative & Persona Profiling
 ```
 
 ---
@@ -258,6 +258,12 @@ Machine-learning-journey/
   - **2D & 3D PCA Dimensionality Reduction:** Reduced 18 features to 2D (**34.55%** variance) and 3D (**44.95%** variance).
   - **Optimal $k$ Selection:** Evaluated WCSS (`KneeLocator` → `Best k = 3`) and Silhouette Score ($k = 2 \dots 10$) on a dual-axis comparison plot, selecting **`k = 5`** near the curve intersection.
   - **Customer Segmentation Modeling:** Fitted both **`KMeans(n_clusters=5)`** and **`AgglomerativeClustering(n_clusters=5)`** on 3D `X_pca` and visualized the 5 customer clusters in 3D scatter plots.
+  - **Cluster Profiling & Customer Personas:** Visualized cluster sizes (`countplot`) and `Income` vs. `Total_spending` (`scatterplot`), then analyzed `groupby("cluster").mean()` across all 5 segments:
+    - **Cluster 0 (Affluent Married Spenders):** High income (`~$73.1k`), highest spend (`~$1,237`), low children (`0.42`), 100% married.
+    - **Cluster 1 (Budget-Conscious Singles):** Lower income (`~$36.9k`), low spend (`~$157`), higher web visits (`6.57/mo`), 100% single.
+    - **Cluster 2 (Affluent Responsive Singles):** High income (`~$71.0k`), high spend (`~$1,195`), highest campaign response (`32.7%`), 100% single.
+    - **Cluster 3 (Low-Income Married Families):** Lowest income (`~$34.7k`), lowest spend (`~$117`), lowest campaign response (`6.2%`), 100% married.
+    - **Cluster 4 (Deal-Seeking PostGrad Veterans):** Mid-upper income (`~$55.5k`), moderate spend (`~$636`), highest tenure (`405 days`) & deal purchases (`3.96`), `88.2%` PostGraduate.
 
 ---
 
@@ -320,6 +326,7 @@ Make sure you have Python 3.8+ installed.
 - [x] Anomaly Detection (Isolation Forest + PCA Visualization on Thyroid Dataset)
 - [x] Domain Feature Engineering, Outlier Removal, `OneHotEncoder` & 2D/3D PCA (SmartCart Customer Dataset)
 - [x] Customer Segmentation Modeling (SmartCart — K-Means & Agglomerative Clustering in 3D PCA)
+- [x] Cluster Profiling & Business Persona Insights (SmartCart 5-Segment Analysis)
 - [x] Deep Learning Setup & Single Perceptron (`PyTorch`, CUDA & `nn.Linear`)
 - [x] PyTorch ANN Architecture & `DataLoader` Pipeline (`ANN_Regressor` on Power Plant Data)
 - [x] PyTorch Training Loop, Backpropagation, Model Checkpointing (`ANN_Model.pt`) & Evaluation
