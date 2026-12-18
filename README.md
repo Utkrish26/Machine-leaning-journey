@@ -53,12 +53,14 @@ Machine-learning-journey/
 │
 ├── 03_deep_learning/
 │   ├── 01_pytorch_perceptron.ipynb                # PyTorch CUDA setup & single artificial neuron (nn.Linear)
-│   └── ANN/
-│       ├── powerplant_data.csv                    # Combined cycle power plant dataset (9,568 records)
-│       ├── DateFruit_Dataset.csv                  # Date fruit morphological dataset (898 records, 7 classes)
-│       ├── ANN_Model.pt                           # Saved best PyTorch ANN Regressor weights
-│       ├── ANN_Regressor.ipynb                    # PyTorch ANN Regression (100 epochs, MSE & LinearRegression comparison)
-│       └── ANN_Clf.ipynb                          # PyTorch Multi-Class ANN Classifier (CrossEntropyLoss & 92.59% Acc)
+│   ├── ANN/
+│   │   ├── powerplant_data.csv                    # Combined cycle power plant dataset (9,568 records)
+│   │   ├── DateFruit_Dataset.csv                  # Date fruit morphological dataset (898 records, 7 classes)
+│   │   ├── ANN_Model.pt                           # Saved best PyTorch ANN Regressor weights
+│   │   ├── ANN_Regressor.ipynb                    # PyTorch ANN Regression (100 epochs, MSE & LinearRegression comparison)
+│   │   └── ANN_Clf.ipynb                          # PyTorch Multi-Class ANN Classifier (CrossEntropyLoss & 92.59% Acc)
+│   └── CNN/
+│       └── CIFAR.ipynb                            # CIFAR-10 image dataset & torchvision transforms setup (WIP)
 │
 └── 04_projects/
     ├── house_price_prediction/
@@ -202,6 +204,8 @@ Machine-learning-journey/
   - **Dataset:** [`DateFruit_Dataset.csv`](./03_deep_learning/ANN/DateFruit_Dataset.csv) (898 records, 34 morphological/color/texture features across 7 date fruit classes).
   - **Pipeline & Architecture:** `LabelEncoder`, 67/33 split, `StandardScaler`, `DataLoader(batch_size=32)`, and `ANN_Clf(nn.Module)` (`34 → 64 (ReLU) → 64 (ReLU) → 7 Logits`) trained for **100 epochs** with `nn.CrossEntropyLoss()` and `optim.Adam()`.
   - **Performance (`torch.softmax` + `argmax` on 297 test samples):** Test Accuracy: **92.59%** | Macro Avg F1: **0.91** | Weighted Avg F1: **0.93**.
+- **Convolutional Neural Networks — CIFAR-10 Setup ([`CNN/CIFAR.ipynb`](./03_deep_learning/CNN/CIFAR.ipynb)):**
+  - Configured `torchvision.datasets.CIFAR10` train/test dataset loading with `transforms.Compose` (`ToTensor()` and channel-wise RGB normalization `Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))`) *(dataset download & CNN architecture training in progress)*.
 
 ---
 
@@ -331,4 +335,4 @@ Make sure you have Python 3.8+ installed.
 - [x] PyTorch ANN Architecture & `DataLoader` Pipeline (`ANN_Regressor` on Power Plant Data)
 - [x] PyTorch Training Loop, Backpropagation, Model Checkpointing (`ANN_Model.pt`) & Evaluation
 - [x] Multi-Class Deep Learning Classification (`CrossEntropyLoss` & Logits on Date Fruit Dataset)
-- [ ] Convolutional Neural Networks (CNNs) & Computer Vision
+- [ ] Convolutional Neural Networks (CNNs) & Computer Vision (CIFAR-10 Transforms Setup Complete; Training WIP)

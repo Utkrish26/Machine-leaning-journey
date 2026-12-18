@@ -31,3 +31,7 @@ desktop.ini
 .idea/
 *.swp
 *.swo
+
+# Large downloaded datasets (e.g., CIFAR-10 170MB archive exceeds GitHub's 100MB limit)
+03_deep_learning/CNN/Data/
+*.tar.gz
