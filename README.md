@@ -60,7 +60,7 @@ Machine-learning-journey/
 │   │   ├── ANN_Regressor.ipynb                    # PyTorch ANN Regression (100 epochs, MSE & LinearRegression comparison)
 │   │   └── ANN_Clf.ipynb                          # PyTorch Multi-Class ANN Classifier (CrossEntropyLoss & 92.59% Acc)
 │   └── CNN/
-│       └── CIFAR.ipynb                            # CIFAR-10 image dataset & torchvision transforms setup (WIP)
+│       └── CIFAR.ipynb                            # PyTorch 3-block CNN on CIFAR-10 (CUDA training & 75.63% Acc)
 │
 └── 04_projects/
     ├── house_price_prediction/
@@ -204,8 +204,12 @@ Machine-learning-journey/
   - **Dataset:** [`DateFruit_Dataset.csv`](./03_deep_learning/ANN/DateFruit_Dataset.csv) (898 records, 34 morphological/color/texture features across 7 date fruit classes).
   - **Pipeline & Architecture:** `LabelEncoder`, 67/33 split, `StandardScaler`, `DataLoader(batch_size=32)`, and `ANN_Clf(nn.Module)` (`34 → 64 (ReLU) → 64 (ReLU) → 7 Logits`) trained for **100 epochs** with `nn.CrossEntropyLoss()` and `optim.Adam()`.
   - **Performance (`torch.softmax` + `argmax` on 297 test samples):** Test Accuracy: **92.59%** | Macro Avg F1: **0.91** | Weighted Avg F1: **0.93**.
-- **Convolutional Neural Networks — CIFAR-10 Setup ([`CNN/CIFAR.ipynb`](./03_deep_learning/CNN/CIFAR.ipynb)):**
-  - Configured `torchvision.datasets.CIFAR10` train/test dataset loading with `transforms.Compose` (`ToTensor()` and channel-wise RGB normalization `Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))`) *(dataset download & CNN architecture training in progress)*.
+- **Convolutional Neural Networks — CIFAR-10 Image Classification ([`CNN/CIFAR.ipynb`](./03_deep_learning/CNN/CIFAR.ipynb)):**
+  - **Dataset & Preprocessing:** CIFAR-10 (10,000 test RGB `32×32` images across 10 classes) loaded via `torchvision.datasets.CIFAR10` and `DataLoader(batch_size=64)` with `ToTensor()` and channel normalization `Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))`.
+  - **CNN Architecture (`nn.Module`):**
+    - 3 Conv blocks: `Conv2d(3→32)` → `Conv2d(32→64)` → `Conv2d(64→128)` (each `kernel_size=3`, `padding=1`, `ReLU`, and `MaxPool2d(2, 2)`).
+    - Classifier head: Flatten (`4×4×128 = 2048`) → `Linear(2048→256)` + `ReLU` → `Linear(256→10)`.
+  - **GPU Training & Evaluation:** Trained on CUDA for **10 epochs** (`CrossEntropyLoss`, `Adam`; training loss dropped from `1.2172` → `0.1493`), achieving **75.63%** test accuracy (`7,563 / 10,000` correct) and **1.0481** average test loss, with an Accuracy vs. Error Rate bar chart.
 
 ---
 
@@ -335,4 +339,6 @@ Make sure you have Python 3.8+ installed.
 - [x] PyTorch ANN Architecture & `DataLoader` Pipeline (`ANN_Regressor` on Power Plant Data)
 - [x] PyTorch Training Loop, Backpropagation, Model Checkpointing (`ANN_Model.pt`) & Evaluation
 - [x] Multi-Class Deep Learning Classification (`CrossEntropyLoss` & Logits on Date Fruit Dataset)
-- [ ] Convolutional Neural Networks (CNNs) & Computer Vision (CIFAR-10 Transforms Setup Complete; Training WIP)
+- [x] Convolutional Neural Networks (CNNs) & Computer Vision (PyTorch CIFAR-10 Classification)
+- [ ] CNN Regularization (`BatchNorm2d`, `Dropout`, Data Augmentation) & Transfer Learning
+- [ ] Recurrent Neural Networks (RNNs / LSTMs) & Sequence Modeling
