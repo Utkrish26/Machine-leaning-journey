@@ -32,6 +32,7 @@ desktop.ini
 *.swp
 *.swo
 
-# Large downloaded datasets (e.g., CIFAR-10 170MB archive exceeds GitHub's 100MB limit)
+# Large downloaded datasets (e.g., CIFAR-10 170MB archive / PetImages 824MB exceed GitHub limits)
 03_deep_learning/CNN/Data/
+04_projects/DogVsCat_Pred/Data/
 *.tar.gz

@@ -75,9 +75,11 @@ Machine-learning-journey/
     ├── novagen_health_risk_benchmark/
     │   ├── novagen_dataset.csv                    # Health & lifestyle dataset (9,549 records)
     │   └── novagen_9_model_benchmark.ipynb        # 9-model classification benchmark & leaderboard
-    └── smartcart_customer_segmentation/
-        ├── smartcart_customers.csv                # Customer personality & spending dataset (2,240 records)
-        └── smartcart_clustering.ipynb             # End-to-end segmentation: EDA, PCA, K-Means/Agglomerative & Persona Profiling
+    ├── smartcart_customer_segmentation/
+    │   ├── smartcart_customers.csv                # Customer personality & spending dataset (2,240 records)
+    │   └── smartcart_clustering.ipynb             # End-to-end segmentation: EDA, PCA, K-Means/Agglomerative & Persona Profiling
+    └── DogVsCat_Pred/
+        └── cat_dog_pred.ipynb                     # 4-block CNN with BatchNorm2d, Dropout & Augmentation (87.51% Acc)
 ```
 
 ---
@@ -273,6 +275,17 @@ Machine-learning-journey/
     - **Cluster 3 (Low-Income Married Families):** Lowest income (`~$34.7k`), lowest spend (`~$117`), lowest campaign response (`6.2%`), 100% married.
     - **Cluster 4 (Deal-Seeking PostGrad Veterans):** Mid-upper income (`~$55.5k`), moderate spend (`~$636`), highest tenure (`405 days`) & deal purchases (`3.96`), `88.2%` PostGraduate.
 
+### 6. Dogs vs. Cats Image Classification (Regularized PyTorch CNN)
+- **Folder:** [`DogVsCat_Pred/`](./04_projects/DogVsCat_Pred/)
+- **Notebook:** [`cat_dog_pred.ipynb`](./04_projects/DogVsCat_Pred/cat_dog_pred.ipynb)
+- **Dataset:** Microsoft Cats vs. Dogs (`PetImages/`, 24,959 RGB images across 2 classes; stored locally in `Data/PetImages/` and gitignored due to 824 MB size)
+- **Highlights:**
+  - **Leakage-Free Augmentation & Split:** 80/10/10 split (`19,967` train / `2,495` val / `2,497` test) using separate `ImageFolder` + `Subset` mappings so `RandomHorizontalFlip(p=0.5)` applies strictly to training data while validation/test use clean `Resize((128, 128))`.
+  - **4-Block Regularized CNN (`nn.Module`):** `Conv2d(3→32→64→128→256)` with **`BatchNorm2d`**, `ReLU`, and `MaxPool2d(2, 2)`, followed by `Flatten` → `Linear(16384→256)` → `ReLU` → **`Dropout(0.5)`** → `Linear(256→2)`.
+  - **CUDA Training & Evaluation (10 Epochs, `CrossEntropyLoss`, `Adam`):**
+    - Train loss dropped from `0.5962` → `0.2230`; peak validation accuracy reached **`90.26%`** (Epoch 9).
+    - **Final Test Accuracy:** **`87.51%`** (`2,185 / 2,497` correct predictions).
+
 ---
 
 ## 🛠️ Getting Started
@@ -340,5 +353,6 @@ Make sure you have Python 3.8+ installed.
 - [x] PyTorch Training Loop, Backpropagation, Model Checkpointing (`ANN_Model.pt`) & Evaluation
 - [x] Multi-Class Deep Learning Classification (`CrossEntropyLoss` & Logits on Date Fruit Dataset)
 - [x] Convolutional Neural Networks (CNNs) & Computer Vision (PyTorch CIFAR-10 Classification)
-- [ ] CNN Regularization (`BatchNorm2d`, `Dropout`, Data Augmentation) & Transfer Learning
+- [x] CNN Regularization (`BatchNorm2d`, `Dropout`, Data Augmentation) — Dogs vs. Cats Classifier
+- [ ] Transfer Learning (Pretrained ResNet / MobileNet)
 - [ ] Recurrent Neural Networks (RNNs / LSTMs) & Sequence Modeling
