@@ -59,8 +59,11 @@ Machine-learning-journey/
 │   │   ├── ANN_Model.pt                           # Saved best PyTorch ANN Regressor weights
 │   │   ├── ANN_Regressor.ipynb                    # PyTorch ANN Regression (100 epochs, MSE & LinearRegression comparison)
 │   │   └── ANN_Clf.ipynb                          # PyTorch Multi-Class ANN Classifier (CrossEntropyLoss & 92.59% Acc)
-│   └── CNN/
-│       └── CIFAR.ipynb                            # PyTorch 3-block CNN on CIFAR-10 (CUDA training & 75.63% Acc)
+│   ├── CNN/
+│   │   └── CIFAR.ipynb                            # PyTorch 3-block CNN on CIFAR-10 (CUDA training & 75.63% Acc)
+│   └── RNN/
+│       ├── IMDB Dataset.csv                       # IMDB 50k movie reviews dataset (49,582 unique)
+│       └── SentimentAnalysis.ipynb                # NLP text cleaning, regex preprocessing & NLTK setup (WIP)
 │
 └── 04_projects/
     ├── house_price_prediction/
@@ -212,6 +215,9 @@ Machine-learning-journey/
     - 3 Conv blocks: `Conv2d(3→32)` → `Conv2d(32→64)` → `Conv2d(64→128)` (each `kernel_size=3`, `padding=1`, `ReLU`, and `MaxPool2d(2, 2)`).
     - Classifier head: Flatten (`4×4×128 = 2048`) → `Linear(2048→256)` + `ReLU` → `Linear(256→10)`.
   - **GPU Training & Evaluation:** Trained on CUDA for **10 epochs** (`CrossEntropyLoss`, `Adam`; training loss dropped from `1.2172` → `0.1493`), achieving **75.63%** test accuracy (`7,563 / 10,000` correct) and **1.0481** average test loss, with an Accuracy vs. Error Rate bar chart.
+- **Recurrent Neural Networks & NLP — IMDB Sentiment Analysis ([`RNN/SentimentAnalysis.ipynb`](./03_deep_learning/RNN/SentimentAnalysis.ipynb)):**
+  - **Dataset:** [`IMDB Dataset.csv`](./03_deep_learning/RNN/IMDB%20Dataset.csv) (50,000 movie reviews; `49,582` unique records after dropping 418 duplicates, zero missing values).
+  - **NLP Text Preprocessing Pipeline:** Implemented text lowercasing, regex-based URL removal (`http\S+`), punctuation stripping, HTML tag cleanup, and **NLTK** corpus setup (`punkt`, `punkt_tab`, `stopwords`) for tokenization & stopword removal *(RNN/LSTM model building next)*.
 
 ---
 
@@ -354,5 +360,5 @@ Make sure you have Python 3.8+ installed.
 - [x] Multi-Class Deep Learning Classification (`CrossEntropyLoss` & Logits on Date Fruit Dataset)
 - [x] Convolutional Neural Networks (CNNs) & Computer Vision (PyTorch CIFAR-10 Classification)
 - [x] CNN Regularization (`BatchNorm2d`, `Dropout`, Data Augmentation) — Dogs vs. Cats Classifier
-- [ ] Transfer Learning (Pretrained ResNet / MobileNet)
-- [ ] Recurrent Neural Networks (RNNs / LSTMs) & Sequence Modeling
+- [x] NLP Text Preprocessing & Cleaning Pipeline (Regex & NLTK on IMDB 50k Reviews)
+- [ ] Recurrent Neural Networks (RNNs / LSTMs) & Sentiment Modeling (WIP)
