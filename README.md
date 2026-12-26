@@ -63,7 +63,8 @@ Machine-learning-journey/
 │   │   └── CIFAR.ipynb                            # PyTorch 3-block CNN on CIFAR-10 (CUDA training & 75.63% Acc)
 │   └── RNN/
 │       ├── IMDB Dataset.csv                       # IMDB 50k movie reviews dataset (49,582 unique)
-│       └── SentimentAnalysis.ipynb                # NLP text cleaning, regex preprocessing & NLTK setup (WIP)
+│       ├── SentimentAnalysis_RNN.ipynb            # NLP preprocessing, TF-IDF (5k) & PyTorch RNN (86.08% Acc)
+│       └── SentimentAnalysis_LSTM.ipynb           # NLP preprocessing, stratified split & LSTM vocabulary (WIP)
 │
 └── 04_projects/
     ├── house_price_prediction/
@@ -215,9 +216,13 @@ Machine-learning-journey/
     - 3 Conv blocks: `Conv2d(3→32)` → `Conv2d(32→64)` → `Conv2d(64→128)` (each `kernel_size=3`, `padding=1`, `ReLU`, and `MaxPool2d(2, 2)`).
     - Classifier head: Flatten (`4×4×128 = 2048`) → `Linear(2048→256)` + `ReLU` → `Linear(256→10)`.
   - **GPU Training & Evaluation:** Trained on CUDA for **10 epochs** (`CrossEntropyLoss`, `Adam`; training loss dropped from `1.2172` → `0.1493`), achieving **75.63%** test accuracy (`7,563 / 10,000` correct) and **1.0481** average test loss, with an Accuracy vs. Error Rate bar chart.
-- **Recurrent Neural Networks & NLP — IMDB Sentiment Analysis ([`RNN/SentimentAnalysis.ipynb`](./03_deep_learning/RNN/SentimentAnalysis.ipynb)):**
+- **Recurrent Neural Networks & NLP — IMDB Sentiment Analysis:**
   - **Dataset:** [`IMDB Dataset.csv`](./03_deep_learning/RNN/IMDB%20Dataset.csv) (50,000 movie reviews; `49,582` unique records after dropping 418 duplicates, zero missing values).
-  - **NLP Text Preprocessing Pipeline:** Implemented text lowercasing, regex-based URL removal (`http\S+`), punctuation stripping, HTML tag cleanup, and **NLTK** corpus setup (`punkt`, `punkt_tab`, `stopwords`) for tokenization & stopword removal *(RNN/LSTM model building next)*.
+  - **RNN Sentiment Classifier ([`RNN/SentimentAnalysis_RNN.ipynb`](./03_deep_learning/RNN/SentimentAnalysis_RNN.ipynb)):**
+    - **NLP Preprocessing & Vectorization:** Lowercasing, regex cleanup (URLs, punctuation, HTML tags), **NLTK** tokenization/stopwords & `PorterStemmer` stemming, `LabelEncoder`, and `TfidfVectorizer(max_features=5000)` with a 67/33 train/test split (`DataLoader`, `batch_size=64`).
+    - **PyTorch RNN Architecture & Evaluation:** Custom `RNN(nn.Module)` (`nn.RNN` with `hidden_size=128`, `num_layers=1` + `nn.Linear(128, 1)`) trained for `10` epochs (`BCELoss`, `Adam`, `torch.sigmoid`), achieving **86.08%** test accuracy.
+  - **LSTM Sentiment Classifier ([`RNN/SentimentAnalysis_LSTM.ipynb`](./03_deep_learning/RNN/SentimentAnalysis_LSTM.ipynb)):**
+    - **Preprocessing & Stratified Split:** Applies the same regex/NLTK/stemming pipeline and `LabelEncoder`, followed by a stratified 67/33 split (`stratify=y`) leading into vocabulary construction *(LSTM modeling WIP)*.
 
 ---
 
@@ -360,5 +365,6 @@ Make sure you have Python 3.8+ installed.
 - [x] Multi-Class Deep Learning Classification (`CrossEntropyLoss` & Logits on Date Fruit Dataset)
 - [x] Convolutional Neural Networks (CNNs) & Computer Vision (PyTorch CIFAR-10 Classification)
 - [x] CNN Regularization (`BatchNorm2d`, `Dropout`, Data Augmentation) — Dogs vs. Cats Classifier
-- [x] NLP Text Preprocessing & Cleaning Pipeline (Regex & NLTK on IMDB 50k Reviews)
-- [ ] Recurrent Neural Networks (RNNs / LSTMs) & Sentiment Modeling (WIP)
+- [x] NLP Text Preprocessing & Cleaning Pipeline (Regex, NLTK & `PorterStemmer` on IMDB 50k Reviews)
+- [x] Recurrent Neural Networks (PyTorch `nn.RNN` Sentiment Classifier — 86.08% Acc)
+- [ ] LSTM Sequence Modeling & Vocabulary Embeddings (WIP)
