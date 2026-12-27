@@ -64,7 +64,7 @@ Machine-learning-journey/
 │   └── RNN/
 │       ├── IMDB Dataset.csv                       # IMDB 50k movie reviews dataset (49,582 unique)
 │       ├── SentimentAnalysis_RNN.ipynb            # NLP preprocessing, TF-IDF (5k) & PyTorch RNN (86.08% Acc)
-│       └── SentimentAnalysis_LSTM.ipynb           # NLP preprocessing, stratified split & LSTM vocabulary (WIP)
+│       └── SentimentAnalysis_LSTM.ipynb           # Token vocab (48,260), Embedding, Packed LSTM & 88.52% Acc
 │
 └── 04_projects/
     ├── house_price_prediction/
@@ -222,7 +222,9 @@ Machine-learning-journey/
     - **NLP Preprocessing & Vectorization:** Lowercasing, regex cleanup (URLs, punctuation, HTML tags), **NLTK** tokenization/stopwords & `PorterStemmer` stemming, `LabelEncoder`, and `TfidfVectorizer(max_features=5000)` with a 67/33 train/test split (`DataLoader`, `batch_size=64`).
     - **PyTorch RNN Architecture & Evaluation:** Custom `RNN(nn.Module)` (`nn.RNN` with `hidden_size=128`, `num_layers=1` + `nn.Linear(128, 1)`) trained for `10` epochs (`BCELoss`, `Adam`, `torch.sigmoid`), achieving **86.08%** test accuracy.
   - **LSTM Sentiment Classifier ([`RNN/SentimentAnalysis_LSTM.ipynb`](./03_deep_learning/RNN/SentimentAnalysis_LSTM.ipynb)):**
-    - **Preprocessing & Stratified Split:** Applies the same regex/NLTK/stemming pipeline and `LabelEncoder`, followed by a stratified 67/33 split (`stratify=y`) leading into vocabulary construction *(LSTM modeling WIP)*.
+    - **Vocabulary & Sequence Pipeline:** Built a `48,260`-token training vocabulary (`<PAD>: 0`, `<UNK>: 1`, min frequency `>= 2`), encoded reviews into ID sequences after a stratified 67/33 split (`stratify=y`), and batched variable-length reviews via `TextDataset` and `collate_batch` (`pad_sequence`, `batch_size=64`).
+    - **Packed PyTorch LSTM & Training:** `LSTM(nn.Module)` with `nn.Embedding(48260, 128, padding_idx=0)` → `pack_padded_sequence` → `nn.LSTM(128, 128, batch_first=True)` → `nn.Linear(128, 1)`, trained for `10` epochs (`BCEWithLogitsLoss`, `Adam` at `lr=0.001`, `clip_grad_norm_(max_norm=1.0)`; epoch loss dropped `0.5469` → `0.0218`).
+    - **Evaluation Metrics (`16,363` test reviews):** Achieved **88.52% Accuracy**, **87.94% Precision**, **89.37% Recall**, and **88.65% F1 Score** (vs. `86.08%` baseline RNN accuracy).
 
 ---
 
@@ -367,4 +369,4 @@ Make sure you have Python 3.8+ installed.
 - [x] CNN Regularization (`BatchNorm2d`, `Dropout`, Data Augmentation) — Dogs vs. Cats Classifier
 - [x] NLP Text Preprocessing & Cleaning Pipeline (Regex, NLTK & `PorterStemmer` on IMDB 50k Reviews)
 - [x] Recurrent Neural Networks (PyTorch `nn.RNN` Sentiment Classifier — 86.08% Acc)
-- [ ] LSTM Sequence Modeling & Vocabulary Embeddings (WIP)
+- [x] LSTM Sequence Modeling & Vocabulary Embeddings (`nn.Embedding`, `pack_padded_sequence` & `nn.LSTM` — 88.52% Acc)
