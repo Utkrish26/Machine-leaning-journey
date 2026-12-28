@@ -32,7 +32,8 @@ desktop.ini
 *.swp
 *.swo
 
-# Large downloaded datasets (e.g., CIFAR-10 170MB archive / PetImages 824MB exceed GitHub limits)
+# Large downloaded datasets (e.g., CIFAR-10 170MB archive / PetImages 824MB exceed GitHub limits; MNIST auto-downloaded by torchvision)
 03_deep_learning/CNN/Data/
 04_projects/DogVsCat_Pred/Data/
+04_projects/HandwrittenDigitClf/data/
 *.tar.gz

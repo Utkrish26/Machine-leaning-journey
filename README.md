@@ -63,8 +63,10 @@ Machine-learning-journey/
 │   │   └── CIFAR.ipynb                            # PyTorch 3-block CNN on CIFAR-10 (CUDA training & 75.63% Acc)
 │   └── RNN/
 │       ├── IMDB Dataset.csv                       # IMDB 50k movie reviews dataset (49,582 unique)
+│       ├── lstm_sentiment.pth                     # Saved PyTorch LSTM state_dict weights (24.07 MB)
+│       ├── lstm_vocab.pkl                         # Pickled 48,260-token training vocabulary
 │       ├── SentimentAnalysis_RNN.ipynb            # NLP preprocessing, TF-IDF (5k) & PyTorch RNN (86.08% Acc)
-│       └── SentimentAnalysis_LSTM.ipynb           # Token vocab (48,260), Embedding, Packed LSTM & 88.52% Acc
+│       └── SentimentAnalysis_LSTM.ipynb           # Token vocab (48,260), Packed LSTM, saved weights & 88.38% Acc
 │
 └── 04_projects/
     ├── house_price_prediction/
@@ -82,8 +84,12 @@ Machine-learning-journey/
     ├── smartcart_customer_segmentation/
     │   ├── smartcart_customers.csv                # Customer personality & spending dataset (2,240 records)
     │   └── smartcart_clustering.ipynb             # End-to-end segmentation: EDA, PCA, K-Means/Agglomerative & Persona Profiling
-    └── DogVsCat_Pred/
-        └── cat_dog_pred.ipynb                     # 4-block CNN with BatchNorm2d, Dropout & Augmentation (87.51% Acc)
+    ├── DogVsCat_Pred/
+    │   └── cat_dog_pred.ipynb                     # 4-block CNN with BatchNorm2d, Dropout & Augmentation (87.51% Acc)
+    └── HandwrittenDigitClf/
+        ├── cnn_digit.pth                          # Saved MNIST PyTorch CNN weights (1.49 MB)
+        ├── CNN.ipynb                              # 3-block PyTorch CNN on MNIST (98.80% Test Acc)
+        └── RNN.ipynb                              # Sequence-based RNN MNIST digit classifier (WIP)
 ```
 
 ---
@@ -222,9 +228,9 @@ Machine-learning-journey/
     - **NLP Preprocessing & Vectorization:** Lowercasing, regex cleanup (URLs, punctuation, HTML tags), **NLTK** tokenization/stopwords & `PorterStemmer` stemming, `LabelEncoder`, and `TfidfVectorizer(max_features=5000)` with a 67/33 train/test split (`DataLoader`, `batch_size=64`).
     - **PyTorch RNN Architecture & Evaluation:** Custom `RNN(nn.Module)` (`nn.RNN` with `hidden_size=128`, `num_layers=1` + `nn.Linear(128, 1)`) trained for `10` epochs (`BCELoss`, `Adam`, `torch.sigmoid`), achieving **86.08%** test accuracy.
   - **LSTM Sentiment Classifier ([`RNN/SentimentAnalysis_LSTM.ipynb`](./03_deep_learning/RNN/SentimentAnalysis_LSTM.ipynb)):**
-    - **Vocabulary & Sequence Pipeline:** Built a `48,260`-token training vocabulary (`<PAD>: 0`, `<UNK>: 1`, min frequency `>= 2`), encoded reviews into ID sequences after a stratified 67/33 split (`stratify=y`), and batched variable-length reviews via `TextDataset` and `collate_batch` (`pad_sequence`, `batch_size=64`).
-    - **Packed PyTorch LSTM & Training:** `LSTM(nn.Module)` with `nn.Embedding(48260, 128, padding_idx=0)` → `pack_padded_sequence` → `nn.LSTM(128, 128, batch_first=True)` → `nn.Linear(128, 1)`, trained for `10` epochs (`BCEWithLogitsLoss`, `Adam` at `lr=0.001`, `clip_grad_norm_(max_norm=1.0)`; epoch loss dropped `0.5469` → `0.0218`).
-    - **Evaluation Metrics (`16,363` test reviews):** Achieved **88.52% Accuracy**, **87.94% Precision**, **89.37% Recall**, and **88.65% F1 Score** (vs. `86.08%` baseline RNN accuracy).
+    - **Vocabulary, Persistence & Sequence Pipeline:** Built and pickled a `48,260`-token training vocabulary ([`lstm_vocab.pkl`](./03_deep_learning/RNN/lstm_vocab.pkl); `<PAD>: 0`, `<UNK>: 1`, min frequency `>= 2`), encoded reviews after a stratified 67/33 split (`stratify=y`), and batched variable-length reviews via `TextDataset` and `collate_batch` (`pad_sequence`, `batch_size=64`).
+    - **Packed PyTorch LSTM & Saved Weights:** `LSTM(nn.Module)` with `nn.Embedding(48260, 128, padding_idx=0)` → `pack_padded_sequence` → `nn.LSTM(128, 128, batch_first=True)` → `nn.Linear(128, 1)`, trained for `10` epochs (`BCEWithLogitsLoss`, `Adam` at `lr=0.001`, `clip_grad_norm_(max_norm=1.0)`; epoch loss dropped `0.5395` → `0.0221`), with weights saved/reloaded via [`lstm_sentiment.pth`](./03_deep_learning/RNN/lstm_sentiment.pth).
+    - **Evaluation & Visualization (`16,363` test reviews):** Achieved **88.38% Accuracy**, **88.35% Precision**, **88.53% Recall**, and **88.44% F1 Score** (vs. `86.08%` baseline RNN accuracy), visualized with a Seaborn Confusion Matrix heatmap and evaluation metrics bar chart.
 
 ---
 
@@ -299,6 +305,15 @@ Machine-learning-journey/
     - Train loss dropped from `0.5962` → `0.2230`; peak validation accuracy reached **`90.26%`** (Epoch 9).
     - **Final Test Accuracy:** **`87.51%`** (`2,185 / 2,497` correct predictions).
 
+### 7. Handwritten Digit Classification — MNIST (PyTorch CNN & RNN Comparison)
+- **Folder:** [`HandwrittenDigitClf/`](./04_projects/HandwrittenDigitClf/)
+- **Notebooks:** [`CNN.ipynb`](./04_projects/HandwrittenDigitClf/CNN.ipynb) | [`RNN.ipynb`](./04_projects/HandwrittenDigitClf/RNN.ipynb) *(WIP)*
+- **Dataset:** PyTorch `torchvision.datasets.MNIST` (`60,000` train / `10,000` test, `28×28` grayscale digits across `10` classes `0–9`; auto-downloaded into gitignored `data/`) normalized with `Normalize((0.5,), (0.5,))` (`batch_size=64`).
+- **CNN Model & Persistence ([`CNN.ipynb`](./04_projects/HandwrittenDigitClf/CNN.ipynb)):**
+  - **Architecture:** 3 Conv blocks (`Conv2d(1→32)` → `Conv2d(32→64)` → `Conv2d(64→128)` with `kernel_size=3`, `padding=1`, `ReLU`, `MaxPool2d(2, 2)`) → Flatten (`128×3×3 = 1152`) → `Linear(1152→256)` + `ReLU` → `Linear(256→10)`.
+  - **Training & Evaluation (10 Epochs, `CrossEntropyLoss`, `Adam`):** Training loss dropped from `0.0399` → `0.0071`; weights saved & reloaded via [`cnn_digit.pth`](./04_projects/HandwrittenDigitClf/cnn_digit.pth). Achieved **98.80% Test Accuracy** (`9,880 / 10,000` correct), **0.9881 Precision**, **0.9880 Recall**, **0.9880 F1 Score**, and **0.0549 Test Loss**, with per-digit `classification_report` and `ConfusionMatrixDisplay`.
+- **RNN Digit Classifier ([`RNN.ipynb`](./04_projects/HandwrittenDigitClf/RNN.ipynb)):** Initial `torch`/`torchvision` setup for sequence-based MNIST classification *(WIP)*.
+
 ---
 
 ## 🛠️ Getting Started
@@ -369,4 +384,6 @@ Make sure you have Python 3.8+ installed.
 - [x] CNN Regularization (`BatchNorm2d`, `Dropout`, Data Augmentation) — Dogs vs. Cats Classifier
 - [x] NLP Text Preprocessing & Cleaning Pipeline (Regex, NLTK & `PorterStemmer` on IMDB 50k Reviews)
 - [x] Recurrent Neural Networks (PyTorch `nn.RNN` Sentiment Classifier — 86.08% Acc)
-- [x] LSTM Sequence Modeling & Vocabulary Embeddings (`nn.Embedding`, `pack_padded_sequence` & `nn.LSTM` — 88.52% Acc)
+- [x] LSTM Sequence Modeling & Vocabulary Embeddings (`nn.Embedding`, `pack_padded_sequence` & `nn.LSTM` — 88.38% Acc)
+- [x] Model & Artifact Persistence (`torch.save`/`load_state_dict` & `pickle`) + Handwritten Digit CNN (`98.80%` MNIST Acc)
+- [ ] Handwritten Digit Sequence Classification with RNN (`HandwrittenDigitClf/RNN.ipynb`, WIP)
