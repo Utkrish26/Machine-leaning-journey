@@ -89,7 +89,7 @@ Machine-learning-journey/
     └── HandwrittenDigitClf/
         ├── cnn_digit.pth                          # Saved MNIST PyTorch CNN weights (1.49 MB)
         ├── CNN.ipynb                              # 3-block PyTorch CNN on MNIST (98.80% Test Acc)
-        └── RNN.ipynb                              # Sequence-based RNN MNIST digit classifier (WIP)
+        └── RNN.ipynb                              # Sequence-based PyTorch RNN on MNIST (96.55% Test Acc)
 ```
 
 ---
@@ -307,12 +307,14 @@ Machine-learning-journey/
 
 ### 7. Handwritten Digit Classification — MNIST (PyTorch CNN & RNN Comparison)
 - **Folder:** [`HandwrittenDigitClf/`](./04_projects/HandwrittenDigitClf/)
-- **Notebooks:** [`CNN.ipynb`](./04_projects/HandwrittenDigitClf/CNN.ipynb) | [`RNN.ipynb`](./04_projects/HandwrittenDigitClf/RNN.ipynb) *(WIP)*
+- **Notebooks:** [`CNN.ipynb`](./04_projects/HandwrittenDigitClf/CNN.ipynb) | [`RNN.ipynb`](./04_projects/HandwrittenDigitClf/RNN.ipynb)
 - **Dataset:** PyTorch `torchvision.datasets.MNIST` (`60,000` train / `10,000` test, `28×28` grayscale digits across `10` classes `0–9`; auto-downloaded into gitignored `data/`) normalized with `Normalize((0.5,), (0.5,))` (`batch_size=64`).
 - **CNN Model & Persistence ([`CNN.ipynb`](./04_projects/HandwrittenDigitClf/CNN.ipynb)):**
   - **Architecture:** 3 Conv blocks (`Conv2d(1→32)` → `Conv2d(32→64)` → `Conv2d(64→128)` with `kernel_size=3`, `padding=1`, `ReLU`, `MaxPool2d(2, 2)`) → Flatten (`128×3×3 = 1152`) → `Linear(1152→256)` + `ReLU` → `Linear(256→10)`.
   - **Training & Evaluation (10 Epochs, `CrossEntropyLoss`, `Adam`):** Training loss dropped from `0.0399` → `0.0071`; weights saved & reloaded via [`cnn_digit.pth`](./04_projects/HandwrittenDigitClf/cnn_digit.pth). Achieved **98.80% Test Accuracy** (`9,880 / 10,000` correct), **0.9881 Precision**, **0.9880 Recall**, **0.9880 F1 Score**, and **0.0549 Test Loss**, with per-digit `classification_report` and `ConfusionMatrixDisplay`.
-- **RNN Digit Classifier ([`RNN.ipynb`](./04_projects/HandwrittenDigitClf/RNN.ipynb)):** Initial `torch`/`torchvision` setup for sequence-based MNIST classification *(WIP)*.
+- **RNN Digit Classifier ([`RNN.ipynb`](./04_projects/HandwrittenDigitClf/RNN.ipynb)):**
+  - **Sequence Formulation & Architecture:** Treats each `28×28` digit image as a sequence of `28` row timesteps (`input_size=28`) fed into `RNN(nn.Module)` (`nn.RNN(28, 128, num_layers=1, batch_first=True)` + `nn.Linear(128, 10)` on the final timestep).
+  - **Training & Evaluation (10 Epochs, `CrossEntropyLoss`, `Adam` at `lr=0.001`):** Training loss dropped from `0.8067` → `0.1328`; achieved **96.55% Test Accuracy** (`9,655 / 10,000` correct), **0.9657 Precision**, **0.9655 Recall**, **0.9655 F1 Score**, and **0.1251 Test Loss**, with per-digit `classification_report` and `ConfusionMatrixDisplay` *(CNN leads by `+2.25%` accuracy)*.
 
 ---
 
@@ -386,4 +388,4 @@ Make sure you have Python 3.8+ installed.
 - [x] Recurrent Neural Networks (PyTorch `nn.RNN` Sentiment Classifier — 86.08% Acc)
 - [x] LSTM Sequence Modeling & Vocabulary Embeddings (`nn.Embedding`, `pack_padded_sequence` & `nn.LSTM` — 88.38% Acc)
 - [x] Model & Artifact Persistence (`torch.save`/`load_state_dict` & `pickle`) + Handwritten Digit CNN (`98.80%` MNIST Acc)
-- [ ] Handwritten Digit Sequence Classification with RNN (`HandwrittenDigitClf/RNN.ipynb`, WIP)
+- [x] Handwritten Digit Sequence Classification with PyTorch RNN (`HandwrittenDigitClf/RNN.ipynb` — 96.55% MNIST Acc)
